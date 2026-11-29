@@ -36,10 +36,10 @@ export function ShareCard({ people, announce, download = clickDownload }: ShareC
   const privacyId = useId()
 
   const make = () => {
-    // A picture of the page's own counters, as they look now.
+    // A picture of the page's own counters and street scene, as they look now.
     // If the browser cannot draw it, the drawn card below is used.
-    // With names on, the drawn card is used: it lists first names cleanly. Without, only the counters are pictured.
-    const parts = (names ? [] : [".gh-hero-stats"])
+    // With names on, the drawn card is used: it lists first names cleanly. Without, the counters and the street are pictured.
+    const parts = (names ? [] : [".gh-hero-stats", ".gh-street-scene"])
       .map((selector) => document.querySelector<HTMLElement>(selector))
       .filter((el): el is HTMLElement => el !== null)
     if (parts.length > 0 && !navigator.userAgent.includes("jsdom")) {
