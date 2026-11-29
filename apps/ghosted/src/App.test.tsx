@@ -271,22 +271,22 @@ describe("App: the moon-clock dock (task 5.1; Req 12.1, 12.2, 12.5, 12.6)", () =
     expect(main.compareDocumentPosition(dock) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it("a jump previews that day: --age is D / 365, the banner shows, writes are blocked; Back to now undoes it", () => {
+  it("a jump previews that day: --age is D / 60, the banner shows, writes are blocked; Back to now undoes it", () => {
     const engine = renderApp()
     const tick = vi.spyOn(engine, "tick")
     expect(appRoot().style.getPropertyValue("--age")).toBe("0.0000")
 
     expandDock()
-    fireEvent.click(screen.getByRole("button", { name: "+90 days" }))
+    fireEvent.click(screen.getByRole("button", { name: "+60 days" }))
 
-    expect(appRoot().style.getPropertyValue("--age")).toBe("0.2466")
+    expect(appRoot().style.getPropertyValue("--age")).toBe("1.0000")
     expect(appRoot().hasAttribute("data-previewing")).toBe(true)
     const dock = document.querySelector<HTMLElement>(".gh-dock")!
     expect(within(dock).getByRole("status").textContent).toContain("Future preview · nothing is saved")
-    // The hero shows the previewed day (T0 + 90 days is 12 Feb 2024) and the views read it:
-    // Priya (last contact 12 days before T0, rhythm 30) is 102 days out by then, past 81: dark.
-    expect(screen.getByText("Future preview · 12 Feb 2024")).toBeTruthy()
-    expect(screen.getByRole("button", { name: /^Priya Raman, boarded up/ })).toBeTruthy()
+    // The hero shows the previewed day (T0 + 60 days is 13 Jan 2024) and the views read it:
+    // Priya (last contact 12 days before T0, rhythm 30) is 72 days out by then.
+    expect(screen.getByText("Future preview · 13 Jan 2024")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /^Priya Raman, flickering/ })).toBeTruthy()
     expect(toolbarAdd().getAttribute("aria-disabled")).toBe("true")
     // No settle tick while previewing.
     expect(tick).not.toHaveBeenCalled()
@@ -305,11 +305,11 @@ describe("App: the moon-clock dock (task 5.1; Req 12.1, 12.2, 12.5, 12.6)", () =
   it("the markers are worked out at the real time and stay put while previewing", () => {
     renderApp()
     expandDock()
-    const track = () => screen.getByRole("group", { name: "Who fades and goes dark in the next year" })
+    const track = () => screen.getByRole("group", { name: "Who fades and goes dark in the next 60 days" })
     const before = within(track()).getAllByRole("button").map((b) => b.getAttribute("aria-label"))
     // Priya (lit, last contact 12 days ago, rhythm 30) starts fading 24 days after T0: 8 December.
     expect(before).toContain("Priya Raman starts fading on 8 December")
-    fireEvent.click(screen.getByRole("button", { name: "+180 days" }))
+    fireEvent.click(screen.getByRole("button", { name: "+60 days" }))
     expect(within(track()).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(before)
   })
 
@@ -327,20 +327,20 @@ describe("App: the moon-clock dock (task 5.1; Req 12.1, 12.2, 12.5, 12.6)", () =
     const dock = document.querySelector<HTMLElement>(".gh-dock")!
     expect(dock.hasAttribute("data-expanded")).toBe(false)
     expect(dockToggle().getAttribute("aria-expanded")).toBe("false")
-    expect(screen.queryByRole("group", { name: "Who fades and goes dark in the next year" })).toBeNull()
+    expect(screen.queryByRole("group", { name: "Who fades and goes dark in the next 60 days" })).toBeNull()
     expandDock()
-    expect(screen.getByRole("group", { name: "Who fades and goes dark in the next year" })).toBeTruthy()
+    expect(screen.getByRole("group", { name: "Who fades and goes dark in the next 60 days" })).toBeTruthy()
   })
 
   it("collapsing during a preview keeps --age, the banner and the blocked writes; the slider still previews (task L2, Req 34.4)", () => {
     const engine = renderApp()
     const tick = vi.spyOn(engine, "tick")
     expandDock()
-    fireEvent.click(screen.getByRole("button", { name: "+90 days" }))
+    fireEvent.click(screen.getByRole("button", { name: "+60 days" }))
     fireEvent.click(dockToggle())
     expect(dockToggle().getAttribute("aria-expanded")).toBe("false")
 
-    expect(appRoot().style.getPropertyValue("--age")).toBe("0.2466")
+    expect(appRoot().style.getPropertyValue("--age")).toBe("1.0000")
     expect(appRoot().hasAttribute("data-previewing")).toBe(true)
     const dock = document.querySelector<HTMLElement>(".gh-dock")!
     expect(within(dock).getByRole("status").textContent).toContain("Future preview · nothing is saved")
@@ -348,9 +348,9 @@ describe("App: the moon-clock dock (task 5.1; Req 12.1, 12.2, 12.5, 12.6)", () =
     expect(toolbarAdd().getAttribute("aria-disabled")).toBe("true")
     expect(tick).not.toHaveBeenCalled()
 
-    // The slider moves the preview while collapsed: 180 days is --age 180 / 365.
-    fireEvent.change(screen.getByRole("slider"), { target: { value: String(180 * DAY_MS) } })
-    expect(appRoot().style.getPropertyValue("--age")).toBe("0.4932")
+    // The slider moves the preview while collapsed: 30 days is --age 30 / 60.
+    fireEvent.change(screen.getByRole("slider"), { target: { value: String(30 * DAY_MS) } })
+    expect(appRoot().style.getPropertyValue("--age")).toBe("0.5000")
     expect(toolbarAdd().getAttribute("aria-disabled")).toBe("true")
     expect(tick).not.toHaveBeenCalled()
   })

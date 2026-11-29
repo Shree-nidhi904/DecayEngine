@@ -42,3 +42,68 @@ footer a { display:inline-block; min-height:44px; line-height:44px }
 .controls label { align-self: center }
 .presets { margin-bottom: 8px }
 .blurb { margin: 0 0 20px }
+
+/* Plain-language form (no code needed). */
+.simple { border:1px solid var(--line); border-radius:8px; padding:4px 16px 16px; margin:0 0 16px; background:#14111f }
+.simple h2 { margin:12px 0 0; font-size:18px; color:var(--acc) }
+.simple select { width:100%; min-height:44px; background:#14111f; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit }
+.simple .check { display:flex; align-items:center; gap:8px; margin-top:16px; color:var(--fg); font-size:16px }
+.simple .check input { width:24px; min-height:24px }
+details.advanced { margin-top:16px } details.advanced summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--acc) }
+.how { border:1px solid var(--line); border-radius:8px; padding:4px 16px 8px; margin:12px 0; max-width:70ch }
+.how h2 { margin:8px 0 4px; font-size:18px; color:var(--acc) } .how ol { margin:0; padding-left:20px; color:var(--mut) }
+
+/* Kid-friendly redesign: a full-width header, three step cards, a hint under every control, a creature card and a detailed chart. */
+.hero { text-align:center; padding:16px 0 8px; max-width:none }
+.hero h1 { font-size:clamp(32px, 6vw, 52px); margin:0 }
+.tagline { font-size:clamp(18px, 3vw, 24px); margin:4px 0 8px; color:var(--fg) }
+.hero .lede { margin:0 auto; max-width:62ch; font-size:17px }
+.card { background:#171329; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:0 0 16px }
+.how { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:20px 0 8px; max-width:none; padding:0; border:0 }
+@media (max-width:820px) { .how { grid-template-columns:1fr } }
+.step { margin:0; text-align:center }
+.step h2 { margin:6px 0 4px; font-size:19px; color:var(--acc) }
+.step p { margin:0; color:var(--mut) }
+.num { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--acc); color:#100e1a; font-weight:700; font-size:22px }
+.simple { padding:8px 18px 16px }
+.hint { color:var(--mut); font-size:14px; margin:4px 0 0; max-width:60ch }
+.field-title { margin:12px 0 4px; color:var(--mut); font-size:14px }
+.items { display:flex; flex-wrap:wrap; gap:8px }
+.item-btn { font-size:16px }
+.cols { grid-template-columns:minmax(0, 0.95fr) minmax(0, 1.05fr) }
+@media (max-width:820px) { .cols { grid-template-columns:1fr } }
+.right { position:sticky; top:12px }
+@media (max-width:820px) { .right { position:static } }
+.card h2 { margin:0 0 8px; font-size:18px; color:var(--acc) }
+.creature { display:flex; align-items:center; gap:16px; margin:4px 0 8px }
+.big-emoji { font-size:72px; line-height:1; display:inline-block }
+.big-emoji.weak { filter:saturate(0.5) }
+.big-emoji.dead { filter:grayscale(1) opacity(0.6) }
+.creature-info { flex:1; min-width:0 }
+.scrub-line { margin:0 0 8px; font-size:17px }
+.bar { height:22px; background:#241f38; border-radius:11px; overflow:hidden; border:1px solid var(--line) }
+.bar > span { display:block; height:100% }
+.bar > span.alive { background:#7ee787 } .bar > span.weak { background:#ffd479 } .bar > span.dead { background:#ff6b6b }
+input[type="range"] { padding:0; accent-color:#ffd479 }
+.zone { font-size:11px; font-weight:700; letter-spacing:1px; opacity:.9 }
+.callout { font-size:12px; font-weight:600 }
+.scrub { stroke:#ffffff; stroke-dasharray:3 3; opacity:.8 }
+.what { margin:8px 0 0; font-size:16px }
+.simple select { font-size:16px }
+.verdict { min-height:0; margin:0 0 4px }
+.controls-card .controls { margin-top:0 }
+.chart .axis { font-size:15px } .chart .zone { font-size:14px } .chart .callout { font-size:15px }
+
+.field { margin:0 }
+.label-row { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.label-row label { margin:12px 0 4px; flex:1 }
+.info { min-height:44px; min-width:44px; border-radius:50%; padding:0; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-family:Georgia, serif; font-style:italic; color:var(--acc) }
+.info[aria-expanded="true"] { background:var(--acc); color:#100e1a }
+.notice { margin:6px 0 0; padding:6px 10px; border-left:4px solid #ff6b6b; background:#2a1620; color:#ffb4b4; font-size:14px; border-radius:6px }
+.where .hint { margin:6px 0 }
+.where button { margin-top:8px }
+.field input[type="checkbox"] { width:24px; min-height:24px; margin:4px 0 8px }
+.info { border:0; background:transparent; font-size:13px }
+.info .i-dot { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1px solid var(--acc); line-height:1 }
+.info[aria-expanded="true"] { background:transparent; color:var(--acc) }
+.info[aria-expanded="true"] .i-dot { background:var(--acc); color:#100e1a }

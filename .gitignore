@@ -15,6 +15,9 @@ docs/screenshots/*
 !docs/screenshots/study-dungeon-1280-*.png
 !docs/screenshots/ghosted-1280-*.png
 
+# Extra log screenshots (near-duplicates and small variants): kept locally, not committed.
+docs/log-images/extra/
+
 # Playwright MCP page snapshots (generated while Kiro drives a browser)
 .playwright-mcp/
 

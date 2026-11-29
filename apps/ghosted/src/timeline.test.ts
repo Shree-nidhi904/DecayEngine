@@ -33,7 +33,7 @@ function addPerson(engine: GhostedEngine, name: string, rhythmDays: number, last
 const pastDay = (at: number, days: number) => at - (T0 + days * DAY_MS)
 
 describe("dockMarkers on the sample street (design section 6.3)", () => {
-  it("gives every start-fading and go-dark moment within the year, in time order", () => {
+  it("gives every start-fading and go-dark moment within the 60 days, in time order", () => {
     const { markers } = sample()
     expect(markers.map((m) => [m.name, m.type])).toEqual([
       ["Sunita Rao", "fades"],
@@ -45,9 +45,6 @@ describe("dockMarkers on the sample street (design section 6.3)", () => {
       ["Grace Liu", "dark"],
       ["Sam Rivera", "dark"],
       ["Nia Bello", "fades"],
-      ["Priya Raman", "dark"],
-      ["Nia Bello", "dark"],
-      ["Joel Kim", "dark"],
     ])
   })
 
@@ -74,9 +71,6 @@ describe("dockMarkers on the sample street (design section 6.3)", () => {
       ["Dan Okafor", 25.5],
       ["Grace Liu", 30],
       ["Sam Rivera", 32.8],
-      ["Priya Raman", 69],
-      ["Nia Bello", 101.5],
-      ["Joel Kim", 103],
     ]
     for (const [name, days] of expected) {
       const past = pastDay(dark.get(name)!, days)
@@ -100,7 +94,7 @@ describe("dockMarkers on the sample street (design section 6.3)", () => {
     expect(markers.filter((m) => fadingToday.includes(m.id)).every((m) => m.type === "dark")).toBe(true)
   })
 
-  it("every marker's day is ceil((at − today) / DAY_MS), from 1 to 365", () => {
+  it("every marker's day is ceil((at − today) / DAY_MS), from 1 to 60", () => {
     const { markers } = sample()
     for (const m of markers) {
       expect(m.day).toBe(Math.ceil((m.at - T0) / DAY_MS))
@@ -110,16 +104,16 @@ describe("dockMarkers on the sample street (design section 6.3)", () => {
   })
 })
 
-describe("dockMarkers at the edges of the year", () => {
-  it("keeps day 365 and leaves out day 366, even when the forecast reaches further", () => {
+describe("dockMarkers at the edges of the range", () => {
+  it("keeps day 60 and leaves out day 61, even when the forecast reaches further", () => {
     const engine = makeEngine()
     // A last contact after today keeps freshness at 100 until then, so the fade
-    // (60) comes 2T/5 after it: 360 days for a 300-day rhythm.
-    const in365 = addPerson(engine, "Mira Castell", 300, day(5))
-    const in366 = addPerson(engine, "Ana Ruiz", 300, day(6))
+    // (60) comes 1.2T after it: 48 days for a 40-day rhythm.
+    const in365 = addPerson(engine, "Mira Castell", 40, day(12))
+    const in366 = addPerson(engine, "Ana Ruiz", 40, day(13))
     const markers = dockMarkers(engine.view(T0), engine.forecast(T0, MAX_FORECAST_HORIZON_MS), T0)
-    expect(markers.map((m) => [m.id, m.type, m.day])).toEqual([[in365, "fades", 365]])
-    expect(markers[0]!.at).toBe(day(365))
+    expect(markers.map((m) => [m.id, m.type, m.day])).toEqual([[in365, "fades", 60]])
+    expect(markers[0]!.at).toBe(day(60))
     expect(markers.some((m) => m.id === in366)).toBe(false)
   })
 
@@ -136,7 +130,7 @@ describe("dockMarkers at the edges of the year", () => {
     expect(past).toBeLessThanOrEqual(MINUTE_MS)
   })
 
-  it("people further out than a year get no marker at all", () => {
+  it("people further out than 60 days get no marker at all", () => {
     const engine = makeEngine()
     addPerson(engine, "Mira Castell", 365, T0) // fades on day 438
     expect(dockMarkers(engine.view(T0), engine.forecast(T0, MAX_FORECAST_HORIZON_MS), T0)).toEqual([])
@@ -144,8 +138,8 @@ describe("dockMarkers at the edges of the year", () => {
 
   it("ties in time are ordered by id", () => {
     const engine = makeEngine()
-    const a = addPerson(engine, "Mira Castell", 30, T0)
-    const b = addPerson(engine, "Ana Ruiz", 30, T0)
+    const a = addPerson(engine, "Mira Castell", 10, T0)
+    const b = addPerson(engine, "Ana Ruiz", 10, T0)
     const markers = dockMarkers(engine.view(T0), engine.forecast(T0, DOCK_DAYS * DAY_MS), T0)
     expect(markers.map((m) => [m.id, m.type])).toEqual([
       [a, "fades"],
@@ -159,15 +153,15 @@ describe("dockMarkers at the edges of the year", () => {
 describe("markerLabel (Req 12.4)", () => {
   it('names the person, what happens and the date, as in "Mira Castell goes dark on 3 March"', () => {
     const engine = makeEngine()
-    // T0 is 14 November 2023, 22:13:20 UTC. A 30-day rhythm contacted then
-    // starts fading 36 days later (20 December, exactly) and goes dark just
-    // after 81 days (3 February, 22:13:20 plus under a minute).
-    addPerson(engine, "Mira Castell", 30, T0)
+    // T0 is 14 November 2023, 22:13:20 UTC. A 10-day rhythm contacted then
+    // starts fading 12 days later (26 November, exactly) and goes dark just
+    // after 27 days (11 December, 22:13:20 plus under a minute).
+    addPerson(engine, "Mira Castell", 10, T0)
     const markers = dockMarkers(engine.view(T0), engine.forecast(T0, DOCK_DAYS * DAY_MS), T0)
     const formatDay = makeDayFormatter("UTC")
     expect(markers.map((m) => markerLabel(m, formatDay))).toEqual([
-      "Mira Castell starts fading on 20 December",
-      "Mira Castell goes dark on 3 February",
+      "Mira Castell starts fading on 26 November",
+      "Mira Castell goes dark on 11 December",
     ])
   })
 

@@ -93,7 +93,7 @@ describe("MoonDock with staggered markers", () => {
     )
     // The markers show once the dock is expanded (task L2, Req 34.2).
     fireEvent.click(within(container).getByRole("button", { name: "Coming up" }))
-    const track = within(container).getByRole("group", { name: "Who fades and goes dark in the next year" })
+    const track = within(container).getByRole("group", { name: "Who fades and goes dark in the next 60 days" })
     expect(track.getAttribute("data-rows")).toBe(String(Math.max(...rows) + 1))
     const formatDay = makeDayFormatter("UTC")
     const buttons = within(track).getAllByRole("button")
@@ -131,7 +131,7 @@ describe("dock.css: the rows (source check: jsdom does not lay out)", () => {
     expect(decl('.gh-dock-mark[data-row="2"]', "inset-block-start")).toBe("48px")
   })
 
-  it("a row moves a marker only up and down: its place along the track stays day / 365", () => {
+  it("a row moves a marker only up and down: its place along the track stays day / 60", () => {
     for (const selector of ['.gh-dock-mark[data-row="1"]', '.gh-dock-mark[data-row="2"]']) {
       const decls = firstRule(rules, "dock.css", selector).decls
       expect([...decls.keys()], selector).toEqual(["inset-block-start"])

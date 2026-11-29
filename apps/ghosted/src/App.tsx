@@ -148,8 +148,8 @@ import "./styles/haunt.css"
 /** The id of the polite live region that announces changes and storage problems. */
 export const ANNOUNCER_ID = "gh-announcer"
 
-/** The dock's full range: --age is the preview offset over one year (Req 12.2). */
-const AGE_SPAN_MS = 365 * DAY_MS
+/** The dock's full range: --age is the preview offset over the dock range (Req 12.2). */
+const AGE_SPAN_MS = DOCK_DAYS * DAY_MS
 
 export interface AppProps {
   /** The app's engine. Root passes the localStorage one; tests pass one on InMemoryAdapter. */

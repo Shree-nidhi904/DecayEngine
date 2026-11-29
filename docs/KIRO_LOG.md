@@ -10,7 +10,9 @@ For each session, record:
 - **What I changed by hand**: and why
 - **What went wrong or surprised me**
 - **Credits used** (rough)
-- **Screenshot**: file name, if something is worth showing
+- **Screenshot**: shown in the session itself, if something is worth showing
+
+The screenshots are in [`log-images/`](log-images). They are real screens, matched to a session by the date and time on screen and by what they show. Account details that appeared on screen are blacked out. Only the screenshots that show something are in the log; near-duplicates and small variants are left out.
 
 ## Session 0: setup (Nov 16, 2026)
 
@@ -41,7 +43,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
 - **What Kiro produced**: six files in `.kiro/steering/`: `product.md`, `tech.md`, `structure.md`, `engine-boundary.md`, `theme-and-wording.md`, `testing.md`. No code.
 - **What went wrong or surprised me**: nothing went wrong. The files matched the prompt closely, with no rules added or dropped. One follow-up: `structure.md` mentions the private `reports/` folder, and that section should be removed once the folder is deleted.
 - **Credits used**: 0.31 (free plan, 50 credits). Took 29 seconds.
-- **Screenshot**: two screenshots of the prompt and Kiro's reply (to be saved in `docs/screenshots/`).
+
+- **Screenshots**:
+
+  <img src="log-images/s01-steering-docs-done.jpg" alt="Kiro's summary of the six steering files, with the credits it used (Nov 16, 21:37)." width="720"><br><sub>Kiro's summary of the six steering files, with the credits it used (Nov 16, 21:37).</sub>
 
 ---
 
@@ -67,6 +72,14 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
 - **Result**: 18 requirements, reviewed and ready to approve. Asking Kiro for targeted edits cost about a fifth of the original generation each time.
 - **Credits so far, all sessions**: about 17.5 of the free 50 used, about 32.5 left.
 - **Status**: requirements ready to approve. Design and tasks come next.
+
+- **Screenshots**:
+
+  <img src="log-images/s02-spec-prompt.jpg" alt="The engine spec prompt, entered in Kiro's Spec mode (Nov 16, 21:52)." width="720"><br><sub>The engine spec prompt, entered in Kiro's Spec mode (Nov 16, 21:52).</sub>
+
+  <img src="log-images/s02-requirements-first.jpg" alt="Kiro asks what to start with: requirements first, or technical design first." width="720"><br><sub>Kiro asks what to start with: requirements first, or technical design first.</sub>
+
+  <img src="log-images/s02-requirements-complete.jpg" alt="Requirements document complete: 17 requirements and 97 acceptance criteria (Nov 16, 22:09)." width="720"><br><sub>Requirements document complete: 17 requirements and 97 acceptance criteria (Nov 16, 22:09).</sub>
 
 ---
 
@@ -101,6 +114,12 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - Supporting notes added to the generators list: `offset()`, `latestTimestamp()`, `buildEngine()`, and the rule that generated command sequences contain only synchronous operations.
 - **Status**: design ready to approve. Tasks come next.
 
+- **Screenshots**:
+
+  <img src="log-images/s03-design-subagent.jpg" alt="The design is delegated to the spec sub-agent (Nov 16, 22:30)." width="720"><br><sub>The design is delegated to the spec sub-agent (Nov 16, 22:30).</sub>
+
+  <img src="log-images/s03-design-done.jpg" alt="The refined design is ready for review: the list of what changed (Nov 16, 22:51)." width="720"><br><sub>The refined design is ready for review: the list of what changed (Nov 16, 22:51).</sub>
+
 ---
 
 ## Session 4: engine spec, tasks (Nov 16, 2026)
@@ -127,6 +146,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - Added task 24.3: boundary tests that read the engine source and fail on any clock read, any browser access outside the local storage file, any import from an app or UI library, or any runtime dependency. This turns the engine-boundary steering rules into something the test run enforces.
 - **Credits used**: 3.01 (3 minutes 53 seconds). About 37.7 of the free 50 used in total, about 12.3 left.
 - **Status**: the engine spec is complete: requirements, design and tasks. No code yet. Running the tasks waits for the hackathon credits and for Node.js and pnpm to be installed.
+
+- **Screenshots**:
+
+  <img src="log-images/s04-tasks.jpg" alt="&quot;The design is approved, generate the task list&quot;: Kiro creates the engine tasks (Nov 16, 23:00)." width="720"><br><sub>"The design is approved, generate the task list": Kiro creates the engine tasks (Nov 16, 23:00).</sub>
 
 ---
 
@@ -167,6 +190,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - **Hook test**: the scaffold hook fired and asked which app to scaffold, as instructed. No files were created, because the contract is about to change in the spec update.
 - **Decision**: thresholds are weak 60 and dead 10 for all three apps, matching the wireframes. The plan's "WEAK 59-1, DEAD 0" wording is replaced.
 - **Status**: steering and hooks done. Next is the engine spec update (Triage, Autopsy, Forecast, edit, item fields, synchronous resurrect, accurate death times).
+
+- **Screenshots**:
+
+  <img src="log-images/s05-steering-update.jpg" alt="Kiro updates the steering files for the new plan and writes the first two hooks (Nov 17, 19:31)." width="720"><br><sub>Kiro updates the steering files for the new plan and writes the first two hooks (Nov 17, 19:31).</sub>
 
 ---
 
@@ -229,6 +256,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
 - **Lesson**: the design and tasks step cost seven times as much as the requirements and needed the most fixing. Kiro was most reliable at small, specific edits to one file, and least reliable when asked to carry a change through 2,000 lines on its own. That step is also where the most important bug hid: a feature fully described in one section and never used in the code that matters.
 - **Status**: engine spec complete and consistent. The engine can now be built (Nov 21 onward). Next: one short spec per app, starting with Study Dungeon.
 
+- **Screenshots**:
+
+  <img src="log-images/s06-design-match.jpg" alt="Kiro fixes the requirement numbering and updates design.md and tasks.md to match (Nov 17, 20:16)." width="720"><br><sub>Kiro fixes the requirement numbering and updates design.md and tasks.md to match (Nov 17, 20:16).</sub>
+
 ---
 
 ## Session 7: guardrails, a policy hook and MCP (Nov 17, 2026)
@@ -252,8 +283,11 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - Replaced a made-up `policy.getHealth` in the steering example with the real `healthAt`, so steering never shows Kiro an API that does not exist.
 - **What went wrong or surprised me**: Kiro said it would use its file-editing tools, then switched to the shell to create the new files. It worked this time, which suggests the shell problem from Session 5 is intermittent.
 - **Credits used**: 0.99 (1 minute 25 seconds).
-- **Screenshot**: the MCP Servers panel showing context7 connected with 2 tools (crop before committing).
 - **Status**: `.kiro/` has 8 steering files, 3 hooks, MCP and the engine spec. Next: the Study Dungeon spec.
+
+- **Screenshots**:
+
+  <img src="log-images/s07-hooks-steering-mcp.jpg" alt="The Kiro panel after Session 7: the specs, three agent hooks, the steering files and the context7 MCP server connected with two tools (Nov 17, 21:01)." width="720"><br><sub>The Kiro panel after Session 7: the specs, three agent hooks, the steering files and the context7 MCP server connected with two tools (Nov 17, 21:01).</sub>
 
 ---
 
@@ -304,6 +338,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
 - **Credits used**: 2.62 for requirements (3 minutes 38 seconds), 2.05 for corrections (1 minute 50 seconds), 5.59 for design and tasks (8 minutes 16 seconds). About 10.3 in total.
 - **Lesson**: the same pattern as the engine spec. The requirements were close and needed small fixes. The design and tasks contained the bugs that would have cost the most later. The preview-mode check alone would have made the app unusable, and a requirement (the shared shell) was quietly reinterpreted away in the task list.
 - **Status**: Study Dungeon spec complete. Code next: engine tasks first, then Study Dungeon.
+
+- **Screenshots**:
+
+  <img src="log-images/s08-halflife-question.jpg" alt="While writing Study Dungeon's requirements, Kiro stops to ask for the half-life limits (Nov 17, 21:05)." width="720"><br><sub>While writing Study Dungeon's requirements, Kiro stops to ask for the half-life limits (Nov 17, 21:05).</sub>
 
 ---
 
@@ -768,6 +806,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
 - **Credits used**: 105.44 (31 minutes 54 seconds), the most for one round. Rounds 1-7 together: about 362 credits.
 - **Status**: all round 7 tasks done and ticked. With the final checkpoint (next entry), Study Dungeon's spec is complete: 58 of 58.
 
+- **Screenshots**:
+
+  <img src="log-images/s18-round-7.jpg" alt="The last build round finishes: 36 files changed, with decisions and known gaps listed (Nov 19, 21:08)." width="720"><br><sub>The last build round finishes: 36 files changed, with decisions and known gaps listed (Nov 19, 21:08).</sub>
+
 ---
 
 ## Alongside Session 18: two fixes and the final checkpoint, task 19 (Nov 19, 2026)
@@ -781,6 +823,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - Removing any of the four fixes fails a test.
 - **Task 19, final checkpoint**: `scripts/check.sh`: install OK, typechecks clean, engine 701/701, shell 103/103, app 404/404 (1,208 tests in all), build OK. The dev server and the production preview were started and served the page and the built script.
 - **Status**: Study Dungeon's spec is complete: 58 of 58. Still to do outside the spec: a manual pass in a browser (keyboard only, a phone width, sound on), screenshots for this log, and deployment.
+
+- **Screenshots**:
+
+  <img src="log-images/s18-manual-pass-preview.jpg" alt="The same pass with the time machine moved 18 days ahead: &quot;Future preview, nothing is saved&quot; (Nov 19, 21:24)." width="720"><br><sub>The same pass with the time machine moved 18 days ahead: "Future preview, nothing is saved" (Nov 19, 21:24).</sub>
 
 
 ---
@@ -886,6 +932,10 @@ Sessions 79 to 81 (the storage, offline and cloud infrastructure, the Haunt pass
   - Kiro's shell printed nothing again. Saving the typecheck output to a file and reading it back worked: `tsc --noEmit`, exit 0.
 - **Verification (in WSL)**: Ghosted typecheck clean (Kiro, through the file). Tests (mine, in WSL): 5 `it.todo` and nothing else at the time, as expected. After that I tested the policy through the real engine with a temporary test (since deleted): `checkPolicy` passes, exactly 60 on day 36, weak on day 37, exactly 10 and still weak on day 81, dead on day 82, a text on day 45 gives 90 and fades again on day 72, and a reconnect gives health 100. Later, in Session 29, I broke the policy nine ways and the real tests caught eight (the ninth was an equivalent mutant).
 - **Credits used**: 5.64 (2 min 34 s)
+
+- **Screenshots**:
+
+  <img src="log-images/s20-ghosted-policy.jpg" alt="Kiro writes Ghosted's policy: 22 files changed, and the commands to run in WSL (Nov 20, 22:27)." width="720"><br><sub>Kiro writes Ghosted's policy: 22 files changed, and the commands to run in WSL (Nov 20, 22:27).</sub>
 
 ---
 
@@ -1129,6 +1179,14 @@ Listed so the write-up does not count it as Kiro work. Done by Claude Code in WS
 - **What went wrong or surprised me**: Kiro again ran two shell commands by mistake (`ls`, `echo skip`) in a no-terminal run; harmless. Without a terminal it could not catch layout problems, which a real page showed immediately.
 - **Credits used**: 55.09 (17 min 28 s).
 
+- **Screenshots**:
+
+  <img src="log-images/compare-1280-app.jpg" alt="Ghosted at 1280 px next to its approved wireframe: the real page." width="200"><br><sub>Ghosted at 1280 px next to its approved wireframe: the real page.</sub>
+
+  <img src="log-images/compare-1280-wireframe.jpg" alt="Ghosted at 1280 px next to its approved wireframe: the wireframe." width="720"><br><sub>Ghosted at 1280 px next to its approved wireframe: the wireframe.</sub>
+
+  <img src="log-images/app-1280px-top.jpg" alt="Ghosted's first screen at 1280 px." width="720"><br><sub>Ghosted's first screen at 1280 px.</sub>
+
 ---
 
 ## Session 32: Ghosted two layout fixes and tasks 4.6 to 4.9, the dialogs (Nov 21, 2026)
@@ -1145,6 +1203,12 @@ Listed so the write-up does not count it as Kiro work. Done by Claude Code in WS
 - **What went wrong or surprised me**: two more mistaken shell calls (`echo skip`, `true`), harmless. Kiro again could not run anything, so one test was wrong in a way only a run showed.
 - **Credits used**: 82 (21 min 57 s).
 
+- **Screenshots**:
+
+  <img src="log-images/s32-dialogs.jpg" alt="Kiro builds Ghosted's dialogs (tasks 4.7 and 4.8) and lists the choices the spec did not make (Nov 21, 13:12)." width="720"><br><sub>Kiro builds Ghosted's dialogs (tasks 4.7 and 4.8) and lists the choices the spec did not make (Nov 21, 13:12).</sub>
+
+  <img src="log-images/app-reconnect.jpg" alt="The Reconnect dialog: which contact happened." width="720"><br><sub>The Reconnect dialog: which contact happened.</sub>
+
 ---
 
 ## Session 33: Ghosted tasks 4.10, 4.12, 4.11 and 4.14, Add and Edit, Triage, autopsy, splash and neon sign (Nov 21, 2026)
@@ -1159,6 +1223,10 @@ Listed so the write-up does not count it as Kiro work. Done by Claude Code in WS
 - **Looked at the real page (mine, outside Kiro)**: screenshots at 1280 px. The splash and neon sign match the wireframe; after "Walk in" focus moves to a heading and the sign is the page's one h1; the autopsy of the started-dark person shows a freshness line from the last contact to the day he was added and "Already dark when added: no contact for 370 days, about 3.1 times your usual rhythm."; the Add dialog and the Triage panel work. Cosmetic items for later: the shell's Triage buttons ("Plan", "Start reaching out") and radios use a different font and case from the app's own buttons; the splash tagline shows a focus box because focus is moved there on purpose; the favicon 404 remains.
 - **What went wrong or surprised me**: Kiro again could not delete a file it created by mistake, and it flagged an existing test that its change broke instead of editing it, which is the behaviour I asked for.
 - **Credits used**: 106.26 (26 min 8 s).
+
+- **Screenshots**:
+
+  <img src="log-images/app-autopsy.jpg" alt="The autopsy dialog: how the window went dark, with the freshness chart." width="720"><br><sub>The autopsy dialog: how the window went dark, with the freshness chart.</sub>
 
 ---
 
@@ -1194,6 +1262,10 @@ Listed so the write-up does not count it as Kiro work. Done by Claude Code in WS
 - **Everything else matched** (six members, no async, no clock or randomness, health stays in 0 to 100, tests use a fixed time).
 - **What went wrong or surprised me**: the reviewer's first test run printed only "RUN" and it re-ran the tests as a background process to read the result. That matches Kiro's shell trouble in other sessions.
 - **Credits used**: 6.2 (3 min 11 s).
+
+- **Screenshots**:
+
+  <img src="log-images/s36-policy-reviewer-agent.jpg" alt="The policy-reviewer sub-agent reads Ghosted's policy and runs its tests. The box holds my prompt for the Session 37 hook test (Nov 21, 14:45)." width="720"><br><sub>The policy-reviewer sub-agent reads Ghosted's policy and runs its tests. The box holds my prompt for the Session 37 hook test (Nov 21, 14:45).</sub>
 
 ---
 
@@ -1285,6 +1357,14 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - It said what it did not check: generator coverage in `test/generators.ts`, this log, and design section 2.2 line by line.
 - **What went wrong or surprised me**: it did not repeat the IDE run's `nextDueAt` finding (hard-coded 60 and 10, Session 36). Checked: `nextDueAt` now reads `ghostedPolicy.thresholds.weak` and `.dead`, so that issue was already fixed and the CLI run was right not to raise it.
 - **Credits used**: 1.74 for the session (0.15 for the first turn, 1.58 for the review; 1 min 29 s).
+
+- **Screenshots**:
+
+  <img src="log-images/s39-cli-trust.jpg" alt="Kiro CLI asks whether to trust the workspace, which carries its hooks, agents and MCP servers (Nov 21, 21:40)." width="720"><br><sub>Kiro CLI asks whether to trust the workspace, which carries its hooks, agents and MCP servers (Nov 21, 21:40).</sub>
+
+  <img src="log-images/s39-cli-orchestrating.jpg" alt="&quot;review the ghosted policy&quot;: Kiro hands the review to the policy-reviewer agent as a sub-agent (Nov 21, 21:49)." width="720"><br><sub>"review the ghosted policy": Kiro hands the review to the policy-reviewer agent as a sub-agent (Nov 21, 21:49).</sub>
+
+  <img src="log-images/s39-cli-review-result.jpg" alt="The reviewer's report: no violations, 44 of 44 policy tests and 9 of 9 property tests, for 1.74 credits (Nov 21, 21:49)." width="720"><br><sub>The reviewer's report: no violations, 44 of 44 policy tests and 9 of 9 property tests, for 1.74 credits (Nov 21, 21:49).</sub>
 ---
 
 ## Session 40: draft deploy of both apps to Netlify from Kiro CLI (Nov 21, 2026)
@@ -1299,6 +1379,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Checked afterwards (IDE)**: both draft URLs return 200 with the right `<title>` (Study Dungeon, Ghosted), and each page's JS bundle returns 200. Not yet checked in a browser.
 - **What went wrong or surprised me**: the CLI could not find the power by name (`/powers install netlify` and "Netlify Deployment" both failed), because the power was installed in the IDE and its installed name is `netlify-deployment`. Earlier, the IDE session preparing the deploy was cancelled after repeated empty shell results. The monorepo made `netlify` ask which project to use; the CLI passed `--filter @decay-engine/<app>` to skip that.
 - **Credits used**: 3.20 for the CLI session (0.91 for the deploy turn, 1 min 53 s). The IDE prep is not itemised.
+
+- **Screenshots**:
+
+  <img src="log-images/s40-netlify-power.jpg" alt="The Netlify power installed in Kiro, found while looking for how to deploy (Nov 21, 21:59)." width="720"><br><sub>The Netlify power installed in Kiro, found while looking for how to deploy (Nov 21, 21:59).</sub>
+
+  <img src="log-images/s40-cli-not-logged-in.jpg" alt="The CLI stops: Netlify needs an interactive login, so I run it in my own terminal (Nov 21, 22:06)." width="720"><br><sub>The CLI stops: Netlify needs an interactive login, so I run it in my own terminal (Nov 21, 22:06).</sub>
+
+  <img src="log-images/s40-draft-deploys.jpg" alt="Both apps deployed as drafts, without --prod, with the draft URLs listed (Nov 21, 22:16)." width="720"><br><sub>Both apps deployed as drafts, without --prod, with the draft URLs listed (Nov 21, 22:16).</sub>
+
+  <img src="log-images/s40-live.jpg" alt="Both apps live and answering HTTP 200; Kiro then edits the README (Nov 21, 22:25)." width="720"><br><sub>Both apps live and answering HTTP 200; Kiro then edits the README (Nov 21, 22:25).</sub>
 ---
 
 ## Session 41: live links in the README and Playwright screenshots of both apps from Kiro CLI (Nov 21, 2026)
@@ -1327,7 +1417,26 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Not done**: Kiro did not commit anything. Both `netlify.toml` files are still untracked. `docs/screenshots/` is in `.gitignore`, so the screenshots will not be committed unless that line changes. The `.playwright-mcp/` folder (page snapshots the MCP server writes) is now in `.gitignore` too. The time dock covers the bottom of every screenshot at this height.
 - **What I changed by hand**: nothing. (The `mcp.json` change was made by Kiro in the IDE, not by hand.)
 - **Credits used**: 4.81 for the session so far (figure from the usage panel, not itemised by Kiro).
-- **Screenshot file names**: the six files listed above.
+
+- **Screenshots**:
+
+  <img src="log-images/s41-playwright-config.jpg" alt="Kiro edits the MCP settings to run Playwright with a headless Chromium (Nov 21, 22:27)." width="720"><br><sub>Kiro edits the MCP settings to run Playwright with a headless Chromium (Nov 21, 22:27).</sub>
+
+  <img src="log-images/s41-first-shot-retaken.jpg" alt="Kiro sees the tour popup over the time machine in its first shot and retakes it (Nov 21, 22:32)." width="720"><br><sub>Kiro sees the tour popup over the time machine in its first shot and retakes it (Nov 21, 22:32).</sub>
+
+  <img src="log-images/s41-six-shots-done.jpg" alt="All six screenshots saved, with notes on what was set and one retake (Nov 21, 22:39)." width="720"><br><sub>All six screenshots saved, with notes on what was set and one retake (Nov 21, 22:39).</sub>
+
+  <img src="screenshots/study-dungeon-1280-sample-data.png" alt="study dungeon 1280 sample data" width="720"><br><sub>study dungeon 1280 sample data</sub>
+
+  <img src="screenshots/study-dungeon-1280-time-machine-plus-30-days.png" alt="study dungeon 1280 time machine plus 30 days" width="720"><br><sub>study dungeon 1280 time machine plus 30 days</sub>
+
+  <img src="screenshots/study-dungeon-1280-triage-20-minutes.png" alt="study dungeon 1280 triage 20 minutes" width="720"><br><sub>study dungeon 1280 triage 20 minutes</sub>
+
+  <img src="screenshots/ghosted-1280-sample-data.png" alt="ghosted 1280 sample data" width="720"><br><sub>ghosted 1280 sample data</sub>
+
+  <img src="screenshots/ghosted-1280-moon-clock-plus-30-days.png" alt="ghosted 1280 moon clock plus 30 days" width="720"><br><sub>ghosted 1280 moon clock plus 30 days</sub>
+
+  <img src="screenshots/ghosted-1280-triage-20-minutes.png" alt="ghosted 1280 triage 20 minutes" width="720"><br><sub>ghosted 1280 triage 20 minutes</sub>
 ---
 
 ## Session 42: engine-unchanged check covers both apps (task C5) (Nov 22, 2026)
@@ -1404,7 +1513,14 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Live check** (Playwright on the production URL, local storage cleared, "Walk in", "Load sample street"): the numbers are identical to the local build. At 1280×800: sign 106px, hero 170px, Street heading y 349 to 380, first row bottom 607px, dock top 620px. At 390×844: sign 70px, hero 291px, Street heading y 428 to 459, first row bottom 709px, dock top 716px. `scrollY` was 0 at both sizes. The first row of windows, with its labels, is above the fold and clear of the dock at both sizes.
 - **Final check**: `bash scripts/check.sh`: engine 701, shell 152, Study Dungeon 465, Ghosted 666, "All checks passed." (engine unchanged ok).
 - **Credits used**: 13.06 for the whole session, as shown in the usage panel (the last turn alone, the live check and this entry, was 1.68, 1 minute 54 seconds).
-- **Screenshot file names**: `docs/screenshots/ghosted-l1-1280.png`, `docs/screenshots/ghosted-l1-390.png` (local), `docs/screenshots/ghosted-l1-live-1280.png`, `docs/screenshots/ghosted-l1-live-390.png` (production).
+
+- **Screenshots**:
+
+  <img src="log-images/s43-ghosted-live-first-screen.jpg" alt="Ghosted's live first screen, with the Moon clock dock at the bottom (Nov 22, 19:04)." width="720"><br><sub>Ghosted's live first screen, with the Moon clock dock at the bottom (Nov 22, 19:04).</sub>
+
+  <img src="log-images/ghosted-l1-1280.jpg" alt="ghosted l1 1280" width="720"><br><sub>ghosted l1 1280</sub>
+
+  <img src="log-images/ghosted-l1-390.jpg" alt="ghosted l1 390" width="390"><br><sub>ghosted l1 390</sub>
 
 ---
 ## Session 44: steering file for shell commands, and the L2 spec (compact time dock) (Nov 22, 2026)
@@ -1480,6 +1596,12 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Not done**: task 8.6 (check, screenshots at 1280×800, 390×844 and 320×640, the L1 re-check), and every Study Dungeon task (21.x).
 - **Credits used**: the CLI's 8.6 verification turn was 7.60 (9 min 17 s; the CLI's running total was 21.93). The IDE build part is counted in the combined 305.38 shown in the Credits summary at the top of this log.
 
+- **Screenshots**:
+
+  <img src="log-images/ghosted-l2-collapsed-1280.jpg" alt="The compact moon dock, collapsed, at 1280 px." width="720"><br><sub>The compact moon dock, collapsed, at 1280 px.</sub>
+
+  <img src="log-images/ghosted-l2-expanded-1280.jpg" alt="The compact moon dock, expanded, at 1280 px." width="720"><br><sub>The compact moon dock, expanded, at 1280 px.</sub>
+
 ---
 ## Session 46: the P4 spec, a loss forecast line on both heroes
 - **Goal**: spec task P4, without building it. One line under each hero heading says what is lost in the next 7 days if nothing is done, from the real engine forecast, for example "If you do nothing, in the next 7 days 1 fact weakens and 1 dies." No engine or shell change. No commands.
@@ -1526,7 +1648,7 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - The first click on "Load sample street" timed out because the "Walk in" splash covered the page. Clicking "Walk in" first fixed it.
   - The earlier fix (Nov 22) made the collapsed bar pass, but the expanded dock still hides Play and three jumps behind a sideways scroll inside the dock. Requirement 34 is not met for the expanded dock at 390 and 320 wide. Nothing was fixed, as asked.
 - **Credits used**: 3.35 (19 s; the CLI's running session total was 3.35).
-- **Screenshot file names**: `ghosted-l2-collapsed-390.png`, `ghosted-l2-expanded-390.png`, `ghosted-l2-collapsed-320.png`, `ghosted-l2-expanded-320.png`
+- **Screenshots**: the files were overwritten by the re-check in Session 48, so they are shown there.
 
 ---
 ## Session 48: Ghosted L2 dock re-check at 390×844 and 320×640, second run (task 8.6)
@@ -1544,7 +1666,12 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - The dock now starts expanded on a fresh load, so the first collapsed screenshot attempt was of the expanded dock. I collapsed it with the toggle and re-took it before the final files were written.
   - "Back to today" was clicked by script to return to today after each preview, because it was off screen.
 - **Credits used**: not itemised. Sessions 48 and 49 together used about 8.96, worked out from the CLI's running totals (17.74 at Session 51, minus Session 51's 5.43 and Session 47's 3.35).
-- **Screenshot file names**: `ghosted-l2-collapsed-390.png`, `ghosted-l2-expanded-390.png`, `ghosted-l2-collapsed-320.png`, `ghosted-l2-expanded-320.png`
+
+- **Screenshots**:
+
+  <img src="log-images/ghosted-l2-collapsed-390.jpg" alt="ghosted l2 collapsed 390" width="390"><br><sub>ghosted l2 collapsed 390</sub>
+
+  <img src="log-images/ghosted-l2-expanded-390.jpg" alt="ghosted l2 expanded 390" width="390"><br><sub>ghosted l2 expanded 390</sub>
 
 ---
 ## Session 49: Ghosted L2 dock, "Back to today" re-check (task 8.6)
@@ -1559,7 +1686,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - The result differs from Session 48, where the button sat at y 835 to 879 (390) and 645 to 689 (320), below the viewport. `git status` shows uncommitted edits to `MoonDock.tsx`, `App.tsx` and several dock tests under `apps/ghosted/src`, so the dock was probably changed between runs. Kiro did not make those edits and did not look into them.
   - A tool call with a missing argument failed once (my mistake, not a repeated failure).
 - **Credits used**: not itemised; see Session 48 (the two together were about 8.96).
-- **Screenshot file names**: `ghosted-l2-preview-390.png`, `ghosted-l2-preview-320.png`
+
+- **Screenshots**:
+
+  <img src="log-images/ghosted-l2-preview-390.jpg" alt="ghosted l2 preview 390" width="390"><br><sub>ghosted l2 preview 390</sub>
 
 ---
 ## Session 50: Ghosted P4, the loss forecast line in the hero (tasks 9.1 to 9.3)
@@ -1609,7 +1739,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Not done**: 320×640 (all checks and screenshot), the 390 preview/"Back to today" check, and `ghosted-p4-320.png`. Not measured because the instruction was to stop when the first row does not fit at 390×844.
 - **What went wrong or surprised me**: the line has no spacing above the hero button at any width (design says `margin: 8px 0 0` on the line, but the button row starts right under it). The hero is 341.8 px tall at 390×844, against 184.6 px at 1280.
 - **Credits used**: 5.43 (6 min 11 s; the CLI's running session total was 17.74)
-- **Screenshot file names**: `ghosted-p4-1280.png`, `ghosted-p4-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/ghosted-p4-1280.jpg" alt="ghosted p4 1280" width="720"><br><sub>ghosted p4 1280</sub>
 
 ## Work outside Kiro on Nov 22: P4 hero spacing at 520px and narrower
 - **Who and why**: Claude Code (Sonnet 5.5), outside Kiro, at the developer's request, after Kiro's Session 51 (task 9.4) measured two failures.
@@ -1630,7 +1763,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **What I changed by hand**: nothing. Task 9.4 was ticked in `tasks.md` because 390, 1280 and the preview check passed. The 320 result is recorded here and was not part of that tick condition.
 - **What went wrong or surprised me**: at 320×640 the hero (302 px) plus the collapsed dock (174 px) leave no room for the first row; the first row is completely behind the dock, not partly visible.
 - **Credits used**: 4.82 (the CLI's running session total was 22.56; its timer showed a negative time, so the duration is not recorded)
-- **Screenshot file names**: `ghosted-p4-390.png`, `ghosted-p4-320.png`
+
+- **Screenshots**:
+
+  <img src="log-images/ghosted-p4-390.jpg" alt="ghosted p4 390" width="390"><br><sub>ghosted p4 390</sub>
 
 ---
 ## Session 53: Study Dungeon L2 build, the compact time dock (tasks 21.1 to 21.4) (Nov 22, 2026)
@@ -1721,7 +1857,12 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - Two tool calls issued in parallel (a toggle click and a read) raced once, so one reading was repeated in sequence. No tool failed twice.
   - The sample data uses random names, so they differ between loads.
 - **Credits used**: 25.17 (9 min 13 s; the CLI's running session total was 47.74)
-- **Screenshot file names**: `study-dungeon-l2-collapsed-1280.png`, `study-dungeon-l2-expanded-1280.png`, `study-dungeon-l2-collapsed-390.png`, `study-dungeon-l2-expanded-390.png`, `study-dungeon-l2-collapsed-320.png`, `study-dungeon-l2-expanded-320.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-l2-collapsed-1280.jpg" alt="study dungeon l2 collapsed 1280" width="720"><br><sub>study dungeon l2 collapsed 1280</sub>
+
+  <img src="log-images/study-dungeon-l2-expanded-1280.jpg" alt="study dungeon l2 expanded 1280" width="720"><br><sub>study dungeon l2 expanded 1280</sub>
 
 ## Work outside Kiro on Nov 22: Study Dungeon L2 fixes after the 21.5 check
 - **Who and why**: Claude Code (Sonnet 5.5), outside Kiro, at the developer's request, after Kiro's Session 54 (task 21.5) found two failures and one near miss.
@@ -1749,7 +1890,12 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - An extra file, `study-dungeon-l2-collapsed-360.png`, was saved; it was not asked for.
   - The dock is taller than half the screen at 320×640 when expanded (56.2%).
 - **Credits used**: 26.65 (8 min 1 s; the CLI's running session total was 74.39)
-- **Screenshot file names**: `study-dungeon-l2-collapsed-390.png`, `study-dungeon-l2-expanded-390.png`, `study-dungeon-l2-collapsed-320.png`, `study-dungeon-l2-expanded-320.png`, `study-dungeon-l2-collapsed-360.png` (extra)
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-l2-collapsed-390.jpg" alt="study dungeon l2 collapsed 390" width="390"><br><sub>study dungeon l2 collapsed 390</sub>
+
+  <img src="log-images/study-dungeon-l2-expanded-390.jpg" alt="study dungeon l2 expanded 390" width="390"><br><sub>study dungeon l2 expanded 390</sub>
 
 ---
 ## Session 56: Study Dungeon P4, the loss forecast line in the hero (tasks 22.1 to 22.3)
@@ -1813,7 +1959,12 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - **The gap between the line and the next element**: Kiro's first measurement picked the wrong element and the corrected numbers were not passed on. The CSS gives 8 px (`.sd-hero-loss { margin: 0 0 8px }`).
 - **A console error Kiro found**: the browser console log held "time went backward" lines from 13:34 and 13:37 UTC. They were made before the clock guard was written (13:45 UTC, see "Work outside Kiro on Nov 22: clock-backward crash fix"), so they are not a new failure. Whether a fresh log stays clean is for the next browser run to show.
 - **Credits used**: 12.51 for the first run (33 min 6 s; the CLI's running session total was 86.90). The resume turn was stopped before it reported.
-- **Screenshot file names**: `study-dungeon-p4-1280.png`, `study-dungeon-p4-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-p4-1280.jpg" alt="study dungeon p4 1280" width="720"><br><sub>study dungeon p4 1280</sub>
+
+  <img src="log-images/study-dungeon-p4-390.jpg" alt="study dungeon p4 390" width="390"><br><sub>study dungeon p4 390</sub>
 
 ---
 ## Session 58: the P5 spec, "What this session saves" in Triage, both apps
@@ -1943,7 +2094,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Results**: Study Dungeon at 20 min: "Answering these right saves 1 fact that would die in the next 7 days.", gaps 12 px / 12 px, contrast 8.45:1, no horizontal scroll at 1280, 390 or 320. Ghosted at +15 days, 30 min: "A call or meet-up with these people keeps 1 window from going dark in the next 7 days.", gaps 12 / 12, contrast 8.84:1, no horizontal scroll; no line at today; no "die" or "dead" in the page text.
 - **What went wrong or surprised me**: a first 1280 screenshot was taken in parallel with a resize and was retaken. The slider's value is in milliseconds, not days. The first `curl` reachability check was blocked by the shell's port warning, so reachability was proven by loading the pages.
 - **Credits used**: 11.17 (6 min 53 s)
-- **Screenshot file names**: `study-dungeon-p5-1280.png`, `study-dungeon-p5-390.png`, `ghosted-p5-1280.png`, `ghosted-p5-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-p5-1280.jpg" alt="study dungeon p5 1280" width="720"><br><sub>study dungeon p5 1280</sub>
+
+  <img src="log-images/study-dungeon-p5-390.jpg" alt="study dungeon p5 390" width="390"><br><sub>study dungeon p5 390</sub>
+
+  <img src="log-images/ghosted-p5-1280.jpg" alt="ghosted p5 1280" width="720"><br><sub>ghosted p5 1280</sub>
+
+  <img src="log-images/ghosted-p5-390.jpg" alt="ghosted p5 390" width="390"><br><sub>ghosted p5 390</sub>
 
 ---
 ## Session 64: E1 build, the `@decay-engine/insight` package (tasks 1 to 10 and 12)
@@ -2110,7 +2270,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Results**: Study Dungeon, Sistine Chapel: "A review on 16 Oct 2026, when it went weak, would have kept it alive until 29 Oct 2026, 8 days longer."; Frankenstein: 28 Oct 2026 to 3 Jan 2027, 44 days longer. Ghosted, Ayesha Khan: "A call on 1 Oct 2026, when the window started to flicker, would have kept the light on until 8 Nov 2026, 16 days longer."; Tomas Novak has no rescue line. In all cases the line is the second sentence, gaps 8 / 8 px, no horizontal scroll, not clipped, reachable by scrolling the dialog.
 - **What went wrong or surprised me**: the gaps are exactly 8 px (the minimum). Study Dungeon's dialog legend contains the word "Dead below 10", which is allowed there; the die/dead/late ban applies to Ghosted only. Not checked this time: initial focus on the title, and Tab and Escape behaviour (named in the task text but not in the request).
 - **Credits used**: 11.08 (4 min 40 s)
-- **Screenshot file names**: `study-dungeon-r1-1280.png`, `study-dungeon-r1-390.png`, `ghosted-r1-1280.png`, `ghosted-r1-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-r1-1280.jpg" alt="study dungeon r1 1280" width="720"><br><sub>study dungeon r1 1280</sub>
+
+  <img src="log-images/study-dungeon-r1-390.jpg" alt="study dungeon r1 390" width="390"><br><sub>study dungeon r1 390</sub>
+
+  <img src="log-images/ghosted-r1-1280.jpg" alt="ghosted r1 1280" width="720"><br><sub>ghosted r1 1280</sub>
+
+  <img src="log-images/ghosted-r1-390.jpg" alt="ghosted r1 390" width="390"><br><sub>ghosted r1 390</sub>
 
 ---
 ## Session 69: L3 "Live state changes", spec and build, both apps (Ghosted 12.1 to 12.5, Study Dungeon 25.1 to 25.5)
@@ -2161,7 +2330,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Results**: both apps showed the toast inside the dock with 8 px to the dock bar, no horizontal scroll at any width, contrast 14.19:1 (Study Dungeon) and 14.76:1 (Ghosted), no toast at load, none during a preview, none at the first tick after "Back to today". Hidden tab: title "(N) <app>" and an icon link with a title, both put back when visible. Reduced motion: toast stays with no animation, no card marker.
 - **What went wrong or surprised me**: the toast fades after 6.5 s of real time (CSS animations ignore the fake clock), so each measurement was taken straight after the jump. Not checked: the shape of the favicon badge (title and href were read, the image was not decoded), Dismiss with the keyboard (it was clicked), and how far page content sits above the dock in Ghosted (the check gave nonsense numbers and was dropped).
 - **Credits used**: 10.60 (7 min 13 s)
-- **Screenshot file names**: `study-dungeon-l3-1280.png`, `study-dungeon-l3-390.png`, `ghosted-l3-1280.png`, `ghosted-l3-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-l3-1280.jpg" alt="study dungeon l3 1280" width="720"><br><sub>study dungeon l3 1280</sub>
+
+  <img src="log-images/study-dungeon-l3-390.jpg" alt="study dungeon l3 390" width="390"><br><sub>study dungeon l3 390</sub>
+
+  <img src="log-images/ghosted-l3-1280.jpg" alt="ghosted l3 1280" width="720"><br><sub>ghosted l3 1280</sub>
+
+  <img src="log-images/ghosted-l3-390.jpg" alt="ghosted l3 390" width="390"><br><sub>ghosted l3 390</sub>
 
 ---
 
@@ -2219,7 +2397,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Results**: both apps behaved as specified in every scenario (off by default, one permission request only on the click, none on load, reload or tick, denied sentence with no retry, one notification per tick with the toast's sentence and one tag, none for the seven no-notify cases, click focuses and closes without changing data, storage failure and unsupported browser handled, no request outside the app's own origin). One check failed: in Study Dungeon the notification switch is a 17.6 px checkbox with a label 19.5 px tall (39 px at 390), so it is below the 44×44 px target size. Ghosted's switch is 44 px tall.
 - **What went wrong or surprised me**: the first run of the main script timed out on a click and left two tabs open; I closed them and ran it again, and the second run passed. In Ghosted the toast was not on screen when read after the first hidden change, so the notification text was compared with the toast only for the second change (and it matches); the L3 check had already shown the same sentence. The honest-limit sentence says nothing can notify you when the tab is closed or the computer is asleep; it does not use the words "only while the tab is open", though the label does say "while this tab is open".
 - **Credits used**: 9.47 (9 min 52 s)
-- **Screenshot file names**: `study-dungeon-l5-1280.png`, `study-dungeon-l5-390.png`, `ghosted-l5-1280.png`, `ghosted-l5-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-l5-1280.jpg" alt="study dungeon l5 1280" width="720"><br><sub>study dungeon l5 1280</sub>
+
+  <img src="log-images/study-dungeon-l5-390.jpg" alt="study dungeon l5 390" width="390"><br><sub>study dungeon l5 390</sub>
+
+  <img src="log-images/ghosted-l5-1280.jpg" alt="ghosted l5 1280" width="720"><br><sub>ghosted l5 1280</sub>
+
+  <img src="log-images/ghosted-l5-390.jpg" alt="ghosted l5 390" width="390"><br><sub>ghosted l5 390</sub>
 
 ---
 
@@ -2259,7 +2446,16 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Open in both apps**: check 6 asked that clearing only the flag and reloading plays it again. It does not, because Requirement 40.1 and Requirement 25.1 make it due only after "Load sample", never on a page load with data. Check 9 asks for exactly that. It plays again after the flag and the data are both cleared and the sample is loaded again.
 - **What went wrong or surprised me**: the clock-guard message ("This device's clock is behind the last saved time…") showed in the live region twice in about 25 runs: once after Skip in Study Dungeon and once after a slider touch in Ghosted, both after the first look had ended. It did not happen again in five targeted retries, and no saved time was ahead of the real clock. While Skip shows, the dock is about 48 to 52 px taller, the same as for the toast (at 320 px its top is at 413 or 414 instead of 461 or 466), so at the top of the page it covers more of the hero. Inside the dock, Skip is at least 38 px from every control, and it never overlaps a dock control or the toast. Screenshots are 0.3 to 0.8 s late because the screenshot itself takes time.
 - **Credits used**: 17.81 (20 min 36 s; the CLI's running session total was 18.00)
-- **Screenshot file names**: `study-dungeon-l6-1280.png`, `study-dungeon-l6-390.png`, `ghosted-l6-1280.png`, `ghosted-l6-390.png`
+
+- **Screenshots**:
+
+  <img src="log-images/study-dungeon-l6-1280.jpg" alt="study dungeon l6 1280" width="720"><br><sub>study dungeon l6 1280</sub>
+
+  <img src="log-images/study-dungeon-l6-390.jpg" alt="study dungeon l6 390" width="390"><br><sub>study dungeon l6 390</sub>
+
+  <img src="log-images/ghosted-l6-1280.jpg" alt="ghosted l6 1280" width="720"><br><sub>ghosted l6 1280</sub>
+
+  <img src="log-images/ghosted-l6-390.jpg" alt="ghosted l6 390" width="390"><br><sub>ghosted l6 390</sub>
 
 ---
 
@@ -2440,6 +2636,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
 - **Credits used**: counted in the combined 138.37 shown in the Credits summary at the top of this log.
 - **Follow-up (same session)**: deployed all five sites to Cloudflare Pages with `scripts/deploy-cloudflare.sh` (`landing` target added): `decay-engine` (the landing page, at `https://decay-engine.pages.dev`; it was first deployed as `decay-engine-landing` and moved once the developer freed the name), `decay-engine-study-dungeon`, `decay-engine-ghosted`, `decay-engine-lab` and `decay-engine-life-triage`, each at `https://<name>.pages.dev`. Replaced the old `*.netlify.app` links with these in `README.md`, `site/index.html`, `scripts/check-site.sh`, `apps/policy-lab/src/App.tsx`, `apps/policy-lab/src/guide.test.ts`, `docs/ADDING_A_POLICY.md` and `docs/submission/`. Only the link lines changed in the files Claude Code wrote (`site/`, `check-site.sh`). Older log entries, specs and the audit keep the Netlify addresses as history. `check-site.sh` and the Policy Lab tests passed (35 tests). Policy Lab was redeployed after its footer links changed. The developer deleted the first Git-connected `decayengine` project.
 
+- **Screenshots**:
+
+  <img src="log-images/s84-cloudflare-power.jpg" alt="The custom Cloudflare Pages power installed beside the Netlify one, and the deploy running in the background (Nov 28, 14:58)." width="720"><br><sub>The custom Cloudflare Pages power installed beside the Netlify one, and the deploy running in the background (Nov 28, 14:58).</sub>
+
 ---
 
 ## Session 85: `authorship.md` rewritten from the log and the write-up
@@ -2471,7 +2671,6 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - `.kiro/specs/haunt-pass/requirements.md` line 98 and `authorship.md` updated to match.
 - **What went wrong or surprised me**: the Playwright MCP browser is not installed on Windows (`chrome-for-testing` missing), so the screenshots came from the Chromium already in WSL's Playwright cache, run headless on the file directly (no server).
 - **Credits used**: not recorded.
-- **Screenshots**: `docs/screenshots/s84-landing-1280.png`, `docs/screenshots/s84-landing-390.png`.
 ---
 
 ## Session 88: Life Triage check (feedback list, step 2)
@@ -2550,6 +2749,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - Points 6 (Ghosted side), 12, 13, 21 to 24 for Ghosted and every Ghosted copy of the frame are the IDE's work in `apps/ghosted/`.
 - **Credits used**: not recorded.
 
+- **Screenshots**:
+
+  <img src="log-images/s91-time-bar.jpg" alt="The time bar with a preview 7 days ahead: &quot;Future preview, nothing is saved&quot; and &quot;Back to today&quot; on the dock (Nov 28, 23:38)." width="720"><br><sub>The time bar with a preview 7 days ahead: "Future preview, nothing is saved" and "Back to today" on the dock (Nov 28, 23:38).</sub>
+
 ---
 
 ## Session 92: Ghosted and the shell run for the first time, `check.sh`, preview deploys
@@ -2589,6 +2792,10 @@ Work done outside Kiro (Claude Code) used none of these credits.
   - The preview links point at production. Life Triage's "Open in" links (`apps/life-triage/src/links.ts`) and the landing page's app links go to the production `*.pages.dev` addresses, so `?tend=<id>` from the Life Triage preview opens the production apps, which do not have these changes until a `--prod` deploy.
   - Nothing has been looked at in a browser yet, as the developer asked.
 - **Credits used**: not recorded.
+
+- **Screenshots**:
+
+  <img src="log-images/s92-deploy-skill.jpg" alt="&quot;deploy all 4 in preview and production&quot;: Kiro reads the deploy skill of its Cloudflare power (Nov 29, 00:28)." width="720"><br><sub>"deploy all 4 in preview and production": Kiro reads the deploy skill of its Cloudflare power (Nov 29, 00:28).</sub>
 
 ---
 

@@ -1,7 +1,7 @@
 // The preview in the App (task 5.5; Req 12.2, 12.5, 12.6, 8.5, 19.5). The
 // sample street on a real engine, a fixed clock and a tick scheduler that
 // never fires. Moving the dock 30 days ahead must show engine.view(today +
-// 30 days) everywhere, set --age to 30 / 365, show the banner and block every
+// 30 days) everywhere, set --age to 30 / 60, show the banner and block every
 // write control with its reason; "Back to now" undoes all of it.
 //
 // The expected views are read from the same engine at the previewed time
@@ -139,10 +139,10 @@ describe("App: a preview 30 days ahead (Req 12.2, 12.5, 12.6)", () => {
     }
   })
 
-  it("sets --age to 30 / 365 and shows the banner", () => {
+  it("sets --age to 30 / 60 and shows the banner", () => {
     const { app } = renderSample()
     jumpAhead()
-    expect(app.style.getPropertyValue("--age")).toBe((30 / 365).toFixed(4))
+    expect(app.style.getPropertyValue("--age")).toBe((30 / 60).toFixed(4))
     const dock = document.querySelector<HTMLElement>(".gh-dock")!
     expect(within(dock).getByRole("status").textContent).toContain(previewBlockedText)
     expect(within(dock).getByRole("button", { name: "Back to now" })).toBeTruthy()

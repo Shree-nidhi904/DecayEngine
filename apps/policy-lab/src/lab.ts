@@ -118,7 +118,80 @@ export function runLab(input: {
   }
 }
 
-export type Preset = { name: string; blurb: string; source: string; payload: string; event: string; tendDay: number | null }
+/**
+ * The plain-language form: a few numbers instead of code. It is turned into
+ * the same policy text the code box holds, so nothing here is a second engine.
+ */
+export type SimpleSettings = {
+  shape: "line" | "halflife"
+  /** Straight line: days until fully gone. Half-life: days until half as healthy. */
+  days: number
+  weakBelow: number
+  deadBelow: number
+  /** Health after a tend (1 to 100). A half-life item also doubles its half-life. */
+  restoreTo: number
+  comeBack: boolean
+}
+
+export const SIMPLE_PAYLOAD = '{ "label": "My item" }'
+export const SIMPLE_EVENT = '{ "kind": "tend" }'
+
+function whole(n: number, lo: number, hi: number, fallback: number): number {
+  return Number.isFinite(n) ? Math.min(Math.max(Math.floor(n), lo), hi) : fallback
+}
+
+/** Keeps every number in range, and dead below weak, so the form can never build a broken policy. */
+export function clampSimple(s: SimpleSettings): SimpleSettings {
+  const weakBelow = whole(s.weakBelow, 2, 99, 40)
+  return {
+    shape: s.shape === "halflife" ? "halflife" : "line",
+    days: whole(s.days, 1, 365, 10),
+    weakBelow,
+    deadBelow: whole(s.deadBelow, 1, weakBelow - 1, Math.min(10, weakBelow - 1)),
+    restoreTo: whole(s.restoreTo, 1, 100, 100),
+    comeBack: s.comeBack === true,
+  }
+}
+
+/** The policy text for the form's numbers: the same shape of object the code box takes. */
+export function buildPolicySource(input: SimpleSettings): string {
+  const c = clampSimple(input)
+  const resurrect = c.comeBack
+    ? "resurrect: (item) => ({ ok: true, policyData: item.policyData }),"
+    : 'resurrect: () => ({ ok: false, reason: "It cannot come back." }),'
+  if (c.shape === "line") {
+    return `{
+  thresholds: { weak: ${c.weakBelow}, dead: ${c.deadBelow} },
+  init: () => ({}),
+  // Straight line: gone after ${c.days} days.
+  healthAt: (item, now) =>
+    Math.max(0, item.health - ((now - item.lastEventAt) / (${c.days} * DAY)) * 100),
+  applyEvent: (item) => ({ health: ${c.restoreTo}, policyData: item.policyData }),
+  nextDueAt: (item) =>
+    item.lastEventAt + ((item.health - ${c.weakBelow}) / 100) * ${c.days} * DAY,
+  ${resurrect}
+}`
+  }
+  return `{
+  thresholds: { weak: ${c.weakBelow}, dead: ${c.deadBelow} },
+  init: () => ({ halfLifeDays: ${c.days} }),
+  // Half-life: half as healthy every ${c.days} days; a tend doubles it.
+  healthAt: (item, now) =>
+    item.health * Math.pow(0.5, (now - item.lastEventAt) / (item.policyData.halfLifeDays * DAY)),
+  applyEvent: (item) => ({
+    health: ${c.restoreTo},
+    policyData: { halfLifeDays: Math.min(180, item.policyData.halfLifeDays * 2) },
+  }),
+  nextDueAt: (item) =>
+    item.lastEventAt + Math.log2(item.health / ${c.weakBelow}) * item.policyData.halfLifeDays * DAY,
+  ${resurrect}
+}`
+}
+
+export const SIMPLE_MILK: SimpleSettings = { shape: "line", days: 10, weakBelow: 40, deadBelow: 10, restoreTo: 60, comeBack: false }
+export const SIMPLE_FACT: SimpleSettings = { shape: "halflife", days: 3, weakBelow: 50, deadBelow: 15, restoreTo: 100, comeBack: true }
+
+export type Preset = { name: string; blurb: string; source: string; payload: string; event: string; tendDay: number | null; simple?: SimpleSettings }
 
 export const PRESETS: Preset[] = [
   {
@@ -138,6 +211,7 @@ export const PRESETS: Preset[] = [
     payload: '{ "label": "Milk", "shelfLifeDays": 10 }',
     event: '{ "kind": "freeze" }',
     tendDay: 5,
+    simple: SIMPLE_MILK,
   },
   {
     name: "Fact (half-life)",
@@ -159,10 +233,11 @@ export const PRESETS: Preset[] = [
     payload: '{ "front": "Capital of Australia?" }',
     event: '{ "correct": true }',
     tendDay: 2,
+    simple: SIMPLE_FACT,
   },
   {
-    name: "Broken: health rises",
-    blurb: "A deliberate bug: it falls, then recovers by itself. checkPolicy should refuse it.",
+    name: "Try a broken one",
+    blurb: "A deliberate mistake: health falls, then climbs back by itself. Watch the rules check catch it.",
     source: `{
   thresholds: { weak: 40, dead: 10 },
   init: () => ({}),
@@ -178,3 +253,62 @@ export const PRESETS: Preset[] = [
     tendDay: null,
   },
 ]
+
+/**
+ * A checkPolicy problem in plain words. A rising-health problem names the
+ * days and health levels; anything else is shown as the check wrote it.
+ */
+export function explainFailure(
+  failure: string,
+  rise: (from: number, fromDay: number, to: number, toDay: number, afterTend: boolean) => string
+): string {
+  const m = /^healthAt-never-increases: healthAt rose from ([\d.]+) at startTime \+ (\d+) ms to ([\d.]+) at startTime \+ (\d+) ms/.exec(failure)
+  if (m === null) return failure
+  return rise(Math.round(Number(m[1])), Math.round(Number(m[2]) / DAY), Math.round(Number(m[3])), Math.round(Number(m[4]) / DAY), / after event\[/.test(failure))
+}
+
+/** Which number the form changed. */
+export type SimpleField = "days" | "weakBelow" | "deadBelow" | "restoreTo"
+
+/**
+ * Applies one form change. A number outside its range is not taken: it is
+ * pulled back into range and a notice says why. A cleared box stays empty
+ * while typing (the run uses a default until a number is typed).
+ */
+export function applySimpleChange(
+  prev: SimpleSettings,
+  patch: Partial<SimpleSettings>
+): { settings: SimpleSettings; notice: { field: SimpleField; text: string } | null } {
+  const next: SimpleSettings = { ...prev, ...patch }
+  const clamped = clampSimple(next)
+  const settings: SimpleSettings = { ...next, ...clamped }
+  let notice: { field: SimpleField; text: string } | null = null
+
+  for (const key of ["days", "weakBelow", "deadBelow", "restoreTo"] as const) {
+    if (key in patch && Number.isNaN(patch[key] as number)) settings[key] = NaN
+  }
+
+  const raw = (key: SimpleField) => (key in patch ? (patch[key] as number) : undefined)
+  const changed = (key: SimpleField) => {
+    const r = raw(key)
+    return r !== undefined && Number.isFinite(r) && Math.floor(r) !== clamped[key]
+  }
+
+  if (changed("deadBelow")) {
+    notice = {
+      field: "deadBelow",
+      text: Math.floor(raw("deadBelow")!) >= clamped.weakBelow
+        ? `The dead level must be lower than the weak level (${clamped.weakBelow}), so it was set to ${clamped.deadBelow}.`
+        : `The dead level must be at least 1, so it was set to ${clamped.deadBelow}.`,
+    }
+  } else if (changed("weakBelow")) {
+    notice = { field: "weakBelow", text: `The weak level must be from 2 to 99, so it was set to ${clamped.weakBelow}.` }
+  } else if (changed("days")) {
+    notice = { field: "days", text: `Days must be from 1 to 365, so it was set to ${clamped.days}.` }
+  } else if (changed("restoreTo")) {
+    notice = { field: "restoreTo", text: `Health after care must be from 1 to 100, so it was set to ${clamped.restoreTo}.` }
+  } else if ("weakBelow" in patch && Number.isFinite(prev.deadBelow) && clamped.deadBelow < Math.floor(prev.deadBelow)) {
+    notice = { field: "deadBelow", text: `The dead level was lowered to ${clamped.deadBelow} so it stays below the weak level.` }
+  }
+  return { settings, notice }
+}

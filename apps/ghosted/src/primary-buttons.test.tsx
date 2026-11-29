@@ -80,7 +80,7 @@ function expectRegions() {
   // its "Coming up" toggle is quiet (task L2, Req 34.3).
   const dock = document.querySelector<HTMLElement>(".gh-dock")!
   expect(count(dock, APP_FILLED), "dock").toBe(0)
-  expect([...dock.querySelectorAll(SHELL_FILLED)].map((b) => b.textContent)).toEqual(["Play the year"])
+  expect([...dock.querySelectorAll(SHELL_FILLED)].map((b) => b.textContent)).toEqual(["Play the 60 days"])
   const toggle = within(dock).getByRole("button", { name: "Coming up" })
   expect(toggle.classList.contains("gh-button"), "dock toggle").toBe(true)
   expect(toggle.matches(`${APP_FILLED}, ${SHELL_FILLED}`), "dock toggle").toBe(false)

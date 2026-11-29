@@ -136,9 +136,9 @@ export const previewBlockedText = "Future preview · nothing is saved"
 
 const days = (n: number) => (n === 1 ? "1 day" : `${n} days`)
 
-/** "+30 days", …, and "+1 year" for 365 (Req 12.1). */
+/** "+7 days", "+14 days", … (Req 12.1). */
 function jumpLabel(n: number): string {
-  return n === 365 ? "+1 year" : `+${days(n)}`
+  return `+${days(n)}`
 }
 
 /** The autopsy chart summed up in words: its aria-label. */
@@ -166,7 +166,7 @@ export const ghostedWording: WordingProps = {
     slider: "Days ahead",
     showing: (date, n) => (n === 0 ? `Today, ${date}` : `${date}, ${days(n)} ahead`),
     jump: jumpLabel,
-    play: "Play the year",
+    play: "Play the 60 days",
     stop: "Stop",
   },
   preview: { banner: previewBlockedText, backToToday: "Back to today" },
@@ -394,13 +394,13 @@ export const splashText = {
  */
 export const dockText = {
   /** The marker track's group name. */
-  markers: "Who fades and goes dark in the next year",
+  markers: "Who fades and goes dark in the next 60 days",
   /** A marker's accessible name: "Mira Castell starts fading on 3 March". */
   fades: (name: string, date: string) => `${name} starts fading on ${date}`,
   /** A marker's accessible name: "Mira Castell goes dark on 3 March". */
   dark: (name: string, date: string) => `${name} goes dark on ${date}`,
   /** Under the track, from the wireframe (hidden from screen readers; the slider says the date). */
-  ticks: ["Today", "3 months", "6 months", "9 months", "1 year"],
+  ticks: ["Today", "15 days", "30 days", "45 days", "60 days"],
   /** The toggle that expands and collapses the dock (task L2, Req 34.3). The same in both states and in both apps. */
   toggle: "Coming up",
   /** In the collapsed bar only (Req 34.11). */
@@ -702,6 +702,6 @@ export const helpTourText = {
     { selector: ".gh-street", title: "Your street", text: "Each house is a person. A lit window is someone you have kept in touch with; a dark one is fading." },
     { selector: ".gh-toolbar", title: "Add a person", text: "Add someone, say how often you want to be in touch, and Ghosted tells you when they start to fade." },
     { selector: ".gh-tabs", title: "Three lists", text: "Fading, Empty windows and Still lit: switch between them to see who is where." },
-    { selector: ".gh-dock", title: "Moon clock", text: "Drag the slider or press Play to see who will fade in the next year. Nothing is saved while you look. Use Back to now to return." },
+    { selector: ".gh-dock", title: "Moon clock", text: "Drag the slider or press Play to see who will fade in the next 60 days. Nothing is saved while you look. Use Back to now to return." },
   ],
 } as const

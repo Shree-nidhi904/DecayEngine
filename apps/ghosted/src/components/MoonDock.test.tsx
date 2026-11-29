@@ -93,55 +93,55 @@ function sampleMarkers(): DockMarker[] {
 }
 
 describe("the time machine in the dock (Req 12.1, 26)", () => {
-  it("reaches 365 days ahead", () => {
+  it("reaches 60 days ahead", () => {
     const { dock } = setup()
     const slider = within(dock).getByRole("slider", { name: "Days ahead" }) as HTMLInputElement
     expect(slider.min).toBe("0")
-    expect(slider.max).toBe(String(365 * DAY_MS))
+    expect(slider.max).toBe(String(60 * DAY_MS))
   })
 
-  it("jumps +30, +90, +180 days and +1 year, in that order, each to its offset", () => {
+  it("jumps +30, +90, +180 days and +60 days, in that order, each to its offset", () => {
     const { dock, onChange } = setup()
     expand(dock)
-    expect(DOCK_JUMP_DAYS).toEqual([30, 90, 180, 365])
+    expect(DOCK_JUMP_DAYS).toEqual([7, 14, 30, 60])
     const jumps = within(dock)
       .getAllByRole("button")
       .filter((b) => b.textContent!.startsWith("+"))
-    expect(jumps.map((b) => b.textContent)).toEqual(["+30 days", "+90 days", "+180 days", "+1 year"])
+    expect(jumps.map((b) => b.textContent)).toEqual(["+7 days", "+14 days", "+30 days", "+60 days"])
     for (const jump of jumps) fireEvent.click(jump)
-    expect(onChange.mock.calls).toEqual([[30 * DAY_MS], [90 * DAY_MS], [180 * DAY_MS], [365 * DAY_MS]])
+    expect(onChange.mock.calls).toEqual([[7 * DAY_MS], [14 * DAY_MS], [30 * DAY_MS], [60 * DAY_MS]])
   })
 
-  it("dragging past the end is held at 365 days", () => {
+  it("dragging past the end is held at 60 days", () => {
     const { dock, onChange } = setup()
     fireEvent.change(within(dock).getByRole("slider"), { target: { value: String(400 * DAY_MS) } })
-    expect(onChange).toHaveBeenLastCalledWith(365 * DAY_MS)
+    expect(onChange).toHaveBeenLastCalledWith(60 * DAY_MS)
   })
 
-  it("under reduced motion, Play goes straight to +1 year (Req 25.3)", () => {
+  it("under reduced motion, Play goes straight to +60 days (Req 25.3)", () => {
     const { dock, onChange, runNext } = setup({ reducedMotion: true })
     expand(dock)
-    fireEvent.click(within(dock).getByRole("button", { name: "Play the year" }))
-    expect(onChange.mock.calls).toEqual([[365 * DAY_MS]])
+    fireEvent.click(within(dock).getByRole("button", { name: "Play the 60 days" }))
+    expect(onChange.mock.calls).toEqual([[60 * DAY_MS]])
     runNext() // no frame was asked for
     expect(onChange).toHaveBeenCalledTimes(1)
   })
 
-  it("with motion, Play ends at +1 year after its 5 seconds", () => {
+  it("with motion, Play ends at +60 days after its 5 seconds", () => {
     const { dock, onChange, runNext, setTime } = setup()
     expand(dock)
-    fireEvent.click(within(dock).getByRole("button", { name: "Play the year" }))
+    fireEvent.click(within(dock).getByRole("button", { name: "Play the 60 days" }))
     setTime(5_000)
     act(() => {
       runNext()
     })
-    expect(onChange).toHaveBeenLastCalledWith(365 * DAY_MS)
+    expect(onChange).toHaveBeenLastCalledWith(60 * DAY_MS)
   })
 
   it("shows the previewed date", () => {
-    setup({ offsetMs: 90 * DAY_MS })
-    // T0 is 14 Nov 2023; 90 days later is 12 Feb 2024.
-    expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("12 Feb 2024, 90 days ahead")
+    setup({ offsetMs: 30 * DAY_MS })
+    // T0 is 14 Nov 2023; 30 days later is 14 Dec 2023.
+    expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("14 Dec 2023, 30 days ahead")
   })
 })
 
@@ -171,11 +171,11 @@ describe("the preview line and Back to now (Req 12.5, 12.6; feedback list, point
       "Days ahead",
       "Coming up",
       "Back to now",
+      "+7 days",
+      "+14 days",
       "+30 days",
-      "+90 days",
-      "+180 days",
-      "+1 year",
-      "Play the year",
+      "+60 days",
+      "Play the 60 days",
     ])
     // Everything after the toggle is one of its markers.
     const markers = order.slice(8)
@@ -187,12 +187,12 @@ describe("the preview line and Back to now (Req 12.5, 12.6; feedback list, point
     const { dock } = setup({ offsetMs: 30 * DAY_MS, markers: sampleMarkers() })
     expand(dock)
     expect(dock.querySelectorAll(".gh-button-primary")).toHaveLength(0)
-    expect([...dock.querySelectorAll(".shell-button-primary")].map((b) => b.textContent)).toEqual(["Play the year"])
+    expect([...dock.querySelectorAll(".shell-button-primary")].map((b) => b.textContent)).toEqual(["Play the 60 days"])
   })
 })
 
 describe("the moon (Req 12.3)", () => {
-  it("is decoration only, and its shade reads --age, set to offset / 365 days", () => {
+  it("is decoration only, and its shade reads --age, set to offset / 60 days", () => {
     const today = setup()
     const moon = today.dock.querySelector("svg.gh-moon")!
     expect(moon.getAttribute("aria-hidden")).toBe("true")
@@ -200,9 +200,9 @@ describe("the moon (Req 12.3)", () => {
     expect(today.dock.style.getPropertyValue("--age")).toBe("0.0000")
     cleanup()
 
-    expect(setup({ offsetMs: 90 * DAY_MS }).dock.style.getPropertyValue("--age")).toBe("0.2466")
+    expect(setup({ offsetMs: 30 * DAY_MS }).dock.style.getPropertyValue("--age")).toBe("0.5000")
     cleanup()
-    expect(setup({ offsetMs: 365 * DAY_MS }).dock.style.getPropertyValue("--age")).toBe("1.0000")
+    expect(setup({ offsetMs: 60 * DAY_MS }).dock.style.getPropertyValue("--age")).toBe("1.0000")
   })
 
   it("the shade moves with --age in the CSS, and only moves smoothly inside the motion block", () => {
@@ -220,7 +220,7 @@ describe("the markers (Req 12.4, 16.1)", () => {
     const markers = sampleMarkers()
     const { dock } = setup({ markers })
     expand(dock)
-    const track = within(dock).getByRole("group", { name: "Who fades and goes dark in the next year" })
+    const track = within(dock).getByRole("group", { name: "Who fades and goes dark in the next 60 days" })
     const buttons = within(track).getAllByRole("button")
     expect(buttons).toHaveLength(markers.length)
     // T0 is 14 November 2023, 22:13:20 UTC; Sunita starts fading 2.4 days later (17 November, 07:49).
@@ -235,13 +235,13 @@ describe("the markers (Req 12.4, 16.1)", () => {
     })
   })
 
-  it("sits at day / 365 of the track, and activating one jumps to that day", () => {
+  it("sits at day / 60 of the track, and activating one jumps to that day", () => {
     const markers = sampleMarkers()
     const { dock, onChange } = setup({ markers })
     expand(dock)
     const buttons = within(dock).getAllByRole("button").filter((b) => b.classList.contains("gh-dock-mark"))
     const last = markers[markers.length - 1]!
-    expect(buttons[buttons.length - 1]!.style.getPropertyValue("--at")).toBe(String(last.day / 365))
+    expect(buttons[buttons.length - 1]!.style.getPropertyValue("--at")).toBe(String(last.day / 60))
     expect(readText(join(SRC_DIR, "styles/dock.css"))).toMatch(
       /\.gh-dock-mark\s*\{[^}]*inset-inline-start:\s*calc\(8px \+ \(100% - 16px\) \* var\(--at, 0\)\);/
     )
@@ -273,9 +273,9 @@ describe("the collapsed dock (task L2; Req 34.1-34.5, 34.9, 34.11)", () => {
   })
 
   it("the collapsed bar keeps the title, the date line and the slider", () => {
-    const { dock } = setup({ offsetMs: 90 * DAY_MS })
+    const { dock } = setup({ offsetMs: 30 * DAY_MS })
     expect(dock.querySelector(".shell-time-machine-title")).not.toBeNull()
-    expect(dock.querySelector(".shell-time-machine-showing")!.textContent).toContain("12 Feb 2024")
+    expect(dock.querySelector(".shell-time-machine-showing")!.textContent).toContain("14 Dec 2023")
     expect(within(dock).getByRole("slider", { name: "Days ahead" })).toBeTruthy()
   })
 

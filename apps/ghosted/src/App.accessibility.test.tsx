@@ -61,7 +61,7 @@ const openDialog = () => document.querySelector<HTMLDialogElement>("dialog[open]
 /** The dock starts collapsed (task L2, Req 34.1): expand it, as a user would, before using a jump. */
 function jumpAhead90Days() {
   fireEvent.click(screen.getByRole("button", { name: "Coming up" }))
-  fireEvent.click(screen.getByRole("button", { name: "+90 days" }))
+  fireEvent.click(screen.getByRole("button", { name: "+30 days" }))
 }
 const heroHeading = () => within(screen.getByRole("main")).getAllByRole("heading", { level: 2 })[0]!
 const region = regionOrList

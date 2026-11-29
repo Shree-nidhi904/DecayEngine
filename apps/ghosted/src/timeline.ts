@@ -16,7 +16,7 @@ import { DAY_MS } from "./time"
 import { dockText } from "./wording"
 
 /** How far the dock reaches, in days (Req 12.1). */
-export const DOCK_DAYS = 365
+export const DOCK_DAYS = 60
 
 /** One marker on the dock's track. */
 export type DockMarker = {

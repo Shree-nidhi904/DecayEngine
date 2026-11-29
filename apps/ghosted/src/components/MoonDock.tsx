@@ -103,8 +103,8 @@ function Chevron() {
   )
 }
 
-/** The dock's jumps, in this order; 365 reads "+1 year" (Req 12.1). */
-export const DOCK_JUMP_DAYS: readonly number[] = [30, 90, 180, 365]
+/** The dock's jumps, in this order; 60 days is the full range (Req 12.1). */
+export const DOCK_JUMP_DAYS: readonly number[] = [7, 14, 30, 60]
 
 export interface MoonDockProps {
   /** The real time now (realNow): the slider's start. */
