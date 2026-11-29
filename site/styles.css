@@ -165,6 +165,7 @@ h1 {
 .sd { --accent: var(--pumpkin); --accent-lo: #b85a12; }
 .gh { --accent: var(--sign); --accent-lo: #b8457e; }
 .lt { --accent: var(--mint); --accent-lo: #4f9e82; }
+.pl { --accent: var(--sign); --accent-lo: #b8457e; }
 
 /* The scene: two worlds wired to one engine. */
 .scene {
