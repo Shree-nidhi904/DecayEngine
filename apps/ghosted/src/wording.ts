@@ -618,7 +618,6 @@ export const hauntText = {
   },
   share: {
     button: "Share a card",
-    names: "Include first names",
     title: "My street tonight",
     privacy: "Made on your device. Nothing is uploaded.",
     footer: "Ghosted · built on Decay Engine",

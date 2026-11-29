@@ -274,19 +274,6 @@
   align-items: center;
   gap: 8px 16px;
 }
-.gh-share-names {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-block-size: 44px;
-  color: var(--bone);
-}
-.gh-share-names input {
-  inline-size: 20px;
-  block-size: 20px;
-  accent-color: var(--glow);
-}
-
 /* Room above the roofs for the sky. */
 .gh-street-scene {
   padding-block-start: 64px;

@@ -5,7 +5,7 @@
 // Blob URL needs cleaning up later and no timer is needed. Nothing leaves the
 // device.
 
-import { useId, useState } from "react"
+import { useId } from "react"
 import { snapshotElements } from "@decay-engine/shell"
 import { ghostedTheme } from "../theme"
 import type { Person } from "../policy"
@@ -32,14 +32,12 @@ function svgDataUrl(svg: string): string {
 }
 
 export function ShareCard({ people, announce, download = clickDownload }: ShareCardProps) {
-  const [names, setNames] = useState(false)
   const privacyId = useId()
 
   const make = () => {
     // A picture of the page's own counters and street scene, as they look now.
     // If the browser cannot draw it, the drawn card below is used.
-    // With names on, the drawn card is used: it lists first names cleanly. Without, the counters and the street are pictured.
-    const parts = (names ? [] : [".gh-hero-stats", ".gh-street-scene"])
+    const parts = [".gh-hero-stats", ".gh-street-scene"]
       .map((selector) => document.querySelector<HTMLElement>(selector))
       .filter((el): el is HTMLElement => el !== null)
     if (parts.length > 0 && !navigator.userAgent.includes("jsdom")) {
@@ -62,7 +60,7 @@ export function ShareCard({ people, announce, download = clickDownload }: ShareC
     drawn()
   }
   const drawn = () => {
-    const svg = shareCardSvg(people, { names })
+    const svg = shareCardSvg(people, { names: false })
     const fallback = () => download("ghosted-street.svg", svgDataUrl(svg))
     try {
       const canvas = document.createElement("canvas")
@@ -97,10 +95,6 @@ export function ShareCard({ people, announce, download = clickDownload }: ShareC
         <button type="button" className="gh-button" data-action="share" aria-describedby={privacyId} onClick={make}>
           {hauntText.share.button}
         </button>
-        <label className="gh-share-names">
-          <input type="checkbox" checked={names} onChange={(e) => setNames(e.currentTarget.checked)} />
-          {hauntText.share.names}
-        </label>
       </div>
       <p id={privacyId} className="gh-haunt-note">
         {hauntText.share.privacy}
