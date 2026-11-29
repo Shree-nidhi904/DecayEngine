@@ -57,7 +57,7 @@ Key decisions:
 
 ### Memory model (`apps/study-dungeon/src/`)
 
-| File | Role | Session 79 change |
+| File | Role | Session 82 change |
 |---|---|---|
 | `policy-memory.ts` | `memoryPolicy`, `grownHalfLife`, constants `FIRST_DIFFICULTY`, `DEFAULT_DIFFICULTY` (5), `MIN_DIFFICULTY` (1), `MAX_DIFFICULTY` (10), `LAPSE_SHARE` (0.4), `SPACING_GAIN` (1.6) | none |
 | `policy-select.ts` | `ModelName`, `MODEL_KEY`, `readModel`, `saveModel`, `policyFor`, `activePolicy` | none |
@@ -86,7 +86,7 @@ Not designed: the model choice is not part of a backup file, so a backup restore
 
 ### Policy Lab (`apps/policy-lab/`)
 
-| File | Role | Session 79 change |
+| File | Role | Session 82 change |
 |---|---|---|
 | `src/lab.ts` | `DAY`, `T0` (`Date.UTC(2026, 0, 1)`), `compilePolicy`, `runLab`, `PRESETS` | `thresholds` in the result; `LAB_IMPORTANCE`, `LAB_COST_MINUTES`, `MAX_LAB_DAYS`, `MAX_FAILURES_SHOWN`; `clampHorizon`, `clampTendDay` |
 | `src/text.ts` | every word on the page | new |
@@ -154,11 +154,11 @@ export function lifeTriage(sources: Source[], budgetMinutes: number, now: number
 4. Picks sorted by value per minute, then label, then id. Others sorted by `diesAt` (`null` last), then label, then id.
 5. Even split: `share = floor(budget / sources.length)`. Each source with `share >= 1` gets the same knapsack over its own candidates. `evenSplitValue` is the sum.
 
-The table holds `budget + 1` entries per candidate, so at most 1,441 bytes per candidate. Hundreds of candidates are fine. The package reads no clock and was not changed in Session 79.
+The table holds `budget + 1` entries per candidate, so at most 1,441 bytes per candidate. Hundreds of candidates are fine. The package reads no clock and was not changed in Session 82.
 
 ### Life Triage app (`apps/life-triage/src/`)
 
-| File | Role | Session 79 change |
+| File | Role | Session 82 change |
 |---|---|---|
 | `load.ts` | `FACTS`, `FRIENDS`, `loadBackup(text)`, `sampleSources(now)` | none |
 | `files.ts` | `readBackupFiles(files, existing)` | new: each read guarded; a replaced file says so |
@@ -179,7 +179,7 @@ Sample data: five facts (Canberra, 1989, `1/x`, Au, Jupiter) and four people (Ma
 
 ### Policy guide (`docs/ADDING_A_POLICY.md`)
 
-Five sections: the contract table, the milk example, connecting it, what the engine gives, and checking it. Session 79 changes:
+Five sections: the contract table, the milk example, connecting it, what the engine gives, and checking it. Session 82 changes:
 
 - The connect example uses `importance: 2`, and a sentence states the allowed importance (1 to 3) and cost (1 to 600).
 - A pointer after the milk example to Policy Lab, with the trust note.
@@ -313,6 +313,6 @@ Browser checks: Kiro CLI with the Playwright MCP, on the live sites after a rede
 
 ## Authorship
 
-The developer settled this in Session 80 (task 7.1). Kiro wrote `apps/study-dungeon/src/policy-memory.ts`, and the developer chose its formula and constants. `.kiro/steering/authorship.md` records it as "Exception: Study Dungeon's memory model", together with the `difficulty?` field Kiro added to `policy.ts` . The `policy-reviewer` agent has not been run on the memory model yet (task 7.2).
+The developer settled this in Session 83 (task 7.1). Kiro wrote `apps/study-dungeon/src/policy-memory.ts`, and the developer chose its formula and constants. `.kiro/steering/authorship.md` records it as "Exception: Study Dungeon's memory model", together with the `difficulty?` field Kiro added to `policy.ts` . The `policy-reviewer` agent has not been run on the memory model yet (task 7.2).
 
 Who chose the example rules in Policy Lab's presets and the guide's milk example is not recorded. They are examples, not app policies.

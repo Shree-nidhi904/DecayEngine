@@ -27,7 +27,7 @@ Run `scripts/check.sh` (install, typechecks, tests, build). Do not deploy if it 
 
 ## Step 3: Preview deploy (default)
 
-Run `scripts/deploy-cloudflare.sh study-dungeon`. It uploads to the branch `preview` of the direct-upload project `decay-study-dungeon` and prints a preview URL.
+Run `scripts/deploy-cloudflare.sh study-dungeon`. It uploads to the branch `preview` of the direct-upload project `decay-engine-study-dungeon` and prints a preview URL. The targets and their projects: `landing` → `decay-engine`, `study-dungeon` → `decay-engine-study-dungeon`, `ghosted` → `decay-engine-ghosted`, `policy-lab` → `decay-engine-lab`, `life-triage` → `decay-engine-life-triage`. Each is served at `https://<project>.pages.dev`.
 
 Follow the shell rules: one command per call, send long output to a file (`> /tmp/deploy.log 2>&1; echo EXIT $? >> /tmp/deploy.log`), run in the background with `nohup`, and read the log in a second call. Stop after two identical failures and report the command and its output.
 
@@ -41,6 +41,6 @@ Add a session to `docs/KIRO_LOG.md` in the existing format: goal, Kiro feature u
 
 ## Notes
 
-- Git-connected Pages projects cannot take direct uploads, which is why the script uses its own `decay-<app>` projects.
+- Git-connected Pages projects cannot take direct uploads, which is why the script uses its own direct-upload projects (listed in Step 3).
 - The `cloudflare-api` MCP server lets you read the account (projects, deployments). It needs `CLOUDFLARE_API_TOKEN` approved under Kiro settings, "Mcp Approved Env Vars", and set as a Windows environment variable.
 - The token needs Pages Write and Workers Scripts Write. Do not widen it.

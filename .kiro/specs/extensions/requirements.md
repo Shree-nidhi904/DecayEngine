@@ -5,7 +5,7 @@ Extensions: the Study Dungeon memory model, Policy Lab, Life Triage and the poli
 
 ## Introduction
 
-This spec covers four features that were built before any spec existed. It describes what the code does today, read from the files listed below, and adds the requirements the code must meet. Where the code did not meet a requirement when the spec was written, the criterion is marked **(not met today)**. Session 79 changed the code for every such criterion except the switch size in 14.3; those changes are written but not yet run (`tasks.md`, status line). The marks are kept so the gaps found stay on record.
+This spec covers four features that were built before any spec existed. It describes what the code does today, read from the files listed below, and adds the requirements the code must meet. Where the code did not meet a requirement when the spec was written, the criterion is marked **(not met today)**. Session 82 changed the code for every such criterion except the switch size in 14.3; those changes are written but not yet run (`tasks.md`, status line). The marks are kept so the gaps found stay on record.
 
 1. **Study Dungeon memory model.** A second decay policy for Study Dungeon, chosen by a switch in the settings. It adds a spacing effect and a per-fact difficulty to the default doubling policy. Its constants are hand-picked. It is **not FSRS** and is **not fitted to any data**.
    Files: `apps/study-dungeon/src/policy-memory.ts`, `policy-select.ts`, `components/MemoryModelToggle.tsx`, `memoryModelText` in `wording.ts`, the toggle in `App.tsx`, `activePolicy()` in `engine-instance.ts` and `backup.ts`, the optional `difficulty` in `FactPolicyData` (`policy.ts`), and the tests `policy-memory.test.ts` and `components/MemoryModelToggle.test.tsx`.
@@ -19,7 +19,7 @@ The README describes all four (the "Two decay policies, one switch" paragraph an
 
 None of the four changes the engine. None has a backend.
 
-**Authorship.** The developer reports that Kiro wrote the code of the four features, in sessions that left nothing under `.kiro/` and no entry in `docs/KIRO_LOG.md`. Two points conflicted with `.kiro/steering/authorship.md`. The developer settled them in Session 80 (Kiro wrote the code, the developer chose the rules), and `authorship.md` now records both (design section 7):
+**Authorship.** The developer reports that Kiro wrote the code of the four features, in sessions that left nothing under `.kiro/` and no entry in `docs/KIRO_LOG.md`. Two points conflicted with `.kiro/steering/authorship.md`. The developer settled them in Session 83 (Kiro wrote the code, the developer chose the rules), and `authorship.md` now records both (design section 7):
 
 - `policy-memory.ts` is a decay policy. `authorship.md` allows Kiro to write decay-rule code only for Ghosted.
 - The memory model added `difficulty?` to `FactPolicyData` in `apps/study-dungeon/src/policy.ts`, a file `authorship.md` says may change only through a task that names it.

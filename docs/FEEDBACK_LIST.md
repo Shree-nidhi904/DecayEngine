@@ -1,6 +1,6 @@
 # Developer feedback list (28 Nov 2026) and decisions
 
-The developer's 24 points, word for word in meaning, with the decisions made in the IDE chat (Sessions 84 to 86). Steps group the points. Kiro CLI checks everything at the end (tests, typecheck, browser).
+The developer's 24 points, word for word in meaning, with the decisions made in Sessions 87 to 90 (87 and 90 in the Kiro IDE, 88 and 89 in Kiro CLI). Steps group the points. Kiro CLI checks everything at the end (tests, typecheck, browser).
 
 ## The points
 
@@ -33,18 +33,18 @@ The developer's 24 points, word for word in meaning, with the decisions made in 
 
 | Step | Points | State |
 |---|---|---|
-| 1 Landing page | 1, 2, 3 | Done (Session 84) |
-| 2 Life Triage | 4, 5, 6 (page side) | Done (Session 85, tests passed in Kiro CLI) |
-| 3 Frame in both apps | 7, 17, 18, 20, 21 | Done. Study Dungeon: Session 87. Ghosted: Session 86 |
-| 4 Time bar | 8, 16, 22 | Done. Study Dungeon: Session 88; "Coming up" moved after the time machine in the markup in Session 89, so the focus order matches the screen. Ghosted: Session 86 |
-| 5 Study Dungeon | 6 (app side), 10, 11, 12, 13, 14, 15 | Done (Sessions 87 and 88) |
-| 6 Ghosted | 6 (app side), 12, 13, 23, 24 | Done (Session 86; tests run and old-layout tests updated in Kiro CLI, Session 89) |
-| 7 Background and margins | 9, 19 | Done. Study Dungeon: Session 88. Ghosted: Session 86 |
+| 1 Landing page | 1, 2, 3 | Done (Session 87) |
+| 2 Life Triage | 4, 5, 6 (page side) | Done (Session 88, tests passed in Kiro CLI) |
+| 3 Frame in both apps | 7, 17, 18, 20, 21 | Done. Study Dungeon: Session 89. Ghosted: Session 90 |
+| 4 Time bar | 8, 16, 22 | Done. Study Dungeon: Session 91; "Coming up" moved after the time machine in the markup in Session 92, so the focus order matches the screen. Ghosted: Session 90 |
+| 5 Study Dungeon | 6 (app side), 10, 11, 12, 13, 14, 15 | Done (Sessions 89 and 91) |
+| 6 Ghosted | 6 (app side), 12, 13, 23, 24 | Done (Session 90; tests run and old-layout tests updated in Kiro CLI, Session 92) |
+| 7 Background and margins | 9, 19 | Done. Study Dungeon: Session 91. Ghosted: Session 90 |
 
-Tests: shell 171, Study Dungeon 912, Ghosted 1112, all passing; typecheck clean; `check-engine-unchanged.sh` passes (shell autoRun recorded as Ghosted Requirement 41). Preview deploys: Session 89. Preview and production deploys of all four sites: Session 90. No Playwright check is planned: the developer looks at the sites in the browser.
+Tests: shell 171, Study Dungeon 912, Ghosted 1112, all passing; typecheck clean; `check-engine-unchanged.sh` passes (shell autoRun recorded as Ghosted Requirement 41). Preview deploys: Session 92. Preview and production deploys of all four sites: Session 93. No Playwright check is planned: the developer looks at the sites in the browser.
 
-## Who does what (from Session 86/87)
+## Who does what (from Sessions 89 and 90)
 
-- **Ghosted** (`apps/ghosted/`): the IDE, Session 86. Typechecked, run and its old-layout tests updated in Kiro CLI, Session 89.
-- **Study Dungeon** (`apps/study-dungeon/`): Kiro CLI, Session 87 onwards.
-- **Shared**: `packages/shell` `TriagePanel` has a new optional `autoRun` prop (Session 86) for point 12; Both apps use it.
+- **Ghosted** (`apps/ghosted/`): the IDE, Session 90. Typechecked, run and its old-layout tests updated in Kiro CLI, Session 92.
+- **Study Dungeon** (`apps/study-dungeon/`): Kiro CLI, Session 89 onwards.
+- **Shared**: `packages/shell` `TriagePanel` has a new optional `autoRun` prop (Session 90) for point 12; Both apps use it.

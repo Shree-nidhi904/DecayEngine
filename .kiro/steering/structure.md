@@ -32,7 +32,7 @@ Each app supplies its own skin (colors, fonts, wording) and policy (decay rules)
 
 ## No backend
 
-There is no `server/` folder and no `templates/` folder. Static sites on Netlify, one per app (each app has its own `netlify.toml`). The apps work completely without a server.
+There is no `server/` folder and no `templates/` folder. Static sites on Cloudflare Pages, one per app plus the landing page (`scripts/deploy-cloudflare.sh`). The `netlify.toml` files from the first Netlify deploy are still in each app. The apps work completely without a server.
 
 `supabase/` holds the *optional* server side (SQL and one Edge Function). It is not deployed with the apps and nothing in `apps/*/src` depends on it: the sync code is reached only through a dynamic `import("@decay-engine/cloud")`, and the apps' source scans (`no-network.test.ts` and its siblings) still pass unchanged.
 

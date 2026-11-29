@@ -5,9 +5,9 @@
 
 Four features already exist in the repo: the Study Dungeon memory model, Policy Lab, Life Triage and `docs/ADDING_A_POLICY.md`. The developer reports that Kiro wrote them in earlier sessions that left nothing under `.kiro/` and no entry in `docs/KIRO_LOG.md`. The tasks marked **built before this spec** are those existing file groups. Ticking them records that the files exist, not that they met every requirement.
 
-The other ticked tasks were done in Session 79, after the spec, to close the gaps it found.
+The other ticked tasks were done in Session 82, after the spec, to close the gaps it found.
 
-**Status (Session 79, no commands run):** tasks 2.2 to 2.6, 3.2 to 3.5, 3.7, 4.2 to 4.5, 5.1 to 5.4 and 6.2 to 6.4 are written but **not yet run**. Task 8.1 runs them. Tasks 2.7, 3.6 and 4.6 (browser checks), 7.1 (the developer's decision) and 8.1 are open.
+**Status (Session 82, no commands run):** tasks 2.2 to 2.6, 3.2 to 3.5, 3.7, 4.2 to 4.5, 5.1 to 5.4 and 6.2 to 6.4 are written but **not yet run**. Task 8.1 runs them. Tasks 2.7, 3.6 and 4.6 (browser checks), 7.1 (the developer's decision) and 8.1 are open.
 
 No task changes `packages/engine/` or `packages/shell/`. If one seems to need it, stop and report it (`engine-boundary.md`).
 
@@ -45,7 +45,7 @@ Commands follow `.kiro/steering/shell-commands.md`: one command per call, long o
     - The doubling policy returns `{ halfLifeDays: 10 }` only, and the memory model then reads the missing difficulty as 5 (a wrong answer gives 6). Kept as it is; changing it needs `policy.ts` and the developer's say
     - _Requirements: 2.10_
   - [ ] 2.7 Check: real-browser pass by Kiro CLI (design section 9, memory model)
-    - On https://decay-engine-study-dungeon.netlify.app (after a deploy of Session 79's changes), a draft deploy or a server the developer starts. Measure the switch and its label (the switch shares the `sd-sound-toggle` class with the sound switch; its CSS was not found by reading); record results in `docs/KIRO_LOG.md`; fix nothing during the pass
+    - On https://decay-engine-study-dungeon.netlify.app (after a deploy of Session 82's changes), a draft deploy or a server the developer starts. Measure the switch and its label (the switch shares the `sd-sound-toggle` class with the sound switch; its CSS was not found by reading); record results in `docs/KIRO_LOG.md`; fix nothing during the pass
     - _Requirements: 3, 4, 13.4, 14, 16.1_
 
 - [ ] 3. Policy Lab
@@ -125,7 +125,7 @@ Commands follow `.kiro/steering/shell-commands.md`: one command per call, long o
 
 - [ ] 7. Authorship
   - [x] 7.1 The developer decides how `authorship.md` records the memory model (a decay policy) and the `difficulty?` edit to `policy.ts` (design section 7)
-    - Decided (Session 80): Kiro wrote the code; the developer chose the formula and constants. Recorded as "Exception: Study Dungeon's memory model" in `authorship.md`, and in the README's Kiro paragraph
+    - Decided (Session 83): Kiro wrote the code; the developer chose the formula and constants. Recorded as "Exception: Study Dungeon's memory model" in `authorship.md`, and in the README's Kiro paragraph
     - _Requirements: none (project rule)_
   - [ ] 7.2 Run the `policy-reviewer` agent on the memory model, and record its findings in `docs/KIRO_LOG.md`
     - Review only; any change to the rules is the developer's call
@@ -134,5 +134,5 @@ Commands follow `.kiro/steering/shell-commands.md`: one command per call, long o
 - [ ] 8. Checkpoint and log
   - [ ] 8.1 `bash scripts/check.sh > /tmp/ext-check.log 2>&1; echo EXIT $? >> /tmp/ext-check.log`, in the background with `nohup`; every step passes, including "engine unchanged". The developer runs it in WSL if Kiro's shell cannot
     - _Requirements: 1.1, 1.2_
-  - [x] 8.2 Log the spec in `docs/KIRO_LOG.md` (Session 78) and the fixes (Session 79)
+  - [x] 8.2 Log the spec in `docs/KIRO_LOG.md` (Session 78) and the fixes (Session 82)
     - _Requirements: 16.2_

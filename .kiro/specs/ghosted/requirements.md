@@ -406,7 +406,7 @@ type ContactEvent = { kind: "text" | "call" | "meetup" }
 1. THE Ghosted work SHALL make zero changes under `packages/engine/`.
 2. A check (`scripts/check-engine-unchanged.sh`, called by `scripts/check.sh`) SHALL work out the state before the Ghosted work from git history (the parent of the first commit that added anything under `.kiro/specs/ghosted`, or HEAD when nothing about Ghosted is committed yet), with no recorded file, and SHALL run `git diff --exit-code <that commit> -- packages/engine` and `git status --porcelain --untracked-files=all -- packages/engine`, failing if either reports a change. On a shallow clone, where that history is missing, it SHALL say it was skipped and not fail.
 3. WHERE Ghosted seems to need an engine change, THE work SHALL stop and the need SHALL be reported (`engine-boundary.md`).
-4. CHANGES under `packages/shell/` SHALL be limited to Requirements 26 to 28, 36.11 and 41.4, and the same check SHALL fail when a shell file outside the files those requirements name (including every existing shell test) differs from that state. Requirement 32 needs no shell change; WHERE it turns out to need one, THE work SHALL stop and report it rather than widen this list. (Amended for task P5: Requirement 36.11 adds one optional TriagePanel prop and one new shell test file. Amended in Session 86: Requirement 41.4 adds the optional `autoRun` prop and one new shell test file.)
+4. CHANGES under `packages/shell/` SHALL be limited to Requirements 26 to 28, 36.11 and 41.4, and the same check SHALL fail when a shell file outside the files those requirements name (including every existing shell test) differs from that state. Requirement 32 needs no shell change; WHERE it turns out to need one, THE work SHALL stop and report it rather than widen this list. (Amended for task P5: Requirement 36.11 adds one optional TriagePanel prop and one new shell test file. Amended in Session 90: Requirement 41.4 adds the optional `autoRun` prop and one new shell test file.)
 
 ### Requirement 30: Look and Fonts
 
@@ -636,7 +636,7 @@ Terms:
 
 **User Story:** As a user, I want the Triage picks to show as soon as I choose how much time I have, so that I do not press a button that seems to do nothing.
 
-Added in Session 86 from `docs/FEEDBACK_LIST.md`, point 12 (the developer: the button "does nothing when pressed because already it is automatic").
+Added in Session 90 from `docs/FEEDBACK_LIST.md`, point 12 (the developer: the button "does nothing when pressed because already it is automatic").
 
 #### Acceptance Criteria
 
