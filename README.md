@@ -9,6 +9,8 @@
 
 **Start here: [decay-engine.pages.dev](https://decay-engine.pages.dev)**, one page with the pitch and every live app.
 
+**[▶ Watch the demo video](https://youtu.be/8uaPKJrp9j8)** · **[Read the blog post](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)** · **[Post on X](https://x.com/lunatic_kido/status/2126978505363857573)**
+
 **The two flagship apps** (start here):
 
 | | Live | In one line |
@@ -293,13 +295,13 @@ Details: [docs/TESTING.md](docs/TESTING.md).
 | Shell | 171 |
 | Study Dungeon | 899 |
 | Ghosted | 1,112 |
-| Policy Lab | 35 |
+| Policy Lab | 48 |
 | Life Triage (package and app) | 72 |
 | Insight | 74 |
 | Persist, PWA, Cloud | 149 |
-| **Total** | **3,213** |
+| **Total** | **3,226** |
 
-Counts are from a full, passing run of `bash scripts/check.sh` on Nov 29.
+Counts are from a full, passing run of `bash scripts/check.sh` on Dec 1.
 
 `bash scripts/check.sh` runs all of it: install, the engine-unchanged check, every typecheck, every test suite, every production build, a check on the default bundles, and the landing page. The same script runs in [CI](.github/workflows/check.yml) on every push.
 
@@ -316,7 +318,9 @@ Counts are from a full, passing run of `bash scripts/check.sh` on Nov 29.
 - [x] Optional cloud sync, notifications and PWA
 - [x] Deployed sites
 - [x] Kiro write-up: [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md)
-- [ ] Demo video
+- [x] Demo video: [youtu.be/8uaPKJrp9j8](https://youtu.be/8uaPKJrp9j8)
+- [x] Blog post: [on dev.to](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)
+- [x] Social post: [on X](https://x.com/lunatic_kido/status/2126978505363857573)
 
 ## Running it
 
