@@ -341,6 +341,22 @@
   }
 }
 
+/*
+ * 380px and narrower: while previewing, "Coming up" and "Back to now" together take almost the
+ * whole row, which squeezed the title and date to a few pixels (one letter per line at 320px).
+ * The action buttons now wrap inside at most 60% of the row. With only one button showing
+ * (not previewing) nothing changes.
+ */
+@media (max-width: 380px) {
+  .gh-dock .shell-time-machine {
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
+  }
+  .gh-dock-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
 /* The preview banner, as the wireframe's badge: glow words on the dark dock. */
 .gh-dock .shell-preview-banner {
   position: static;

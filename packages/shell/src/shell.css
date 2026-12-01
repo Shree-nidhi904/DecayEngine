@@ -369,6 +369,46 @@
   font-size: 0.85rem;
 }
 
+/*
+ * Phones: the numbers were plain words separated only by a gap, so
+ * "worth 20.2 per minute  5 min" ran together and wrapped unevenly. Each
+ * number is now a small chip that wraps cleanly, and the time choices sit
+ * in an even two-column grid instead of leaving "Other" alone on a row.
+ */
+@media (max-width: 520px) {
+  .shell-triage-entry {
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem;
+  }
+  .shell-triage-text {
+    margin-bottom: 0.15rem;
+  }
+  .shell-triage-number {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .shell-triage-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shell-triage-budget {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .shell-triage-choice {
+    min-width: 0;
+  }
+  /* An odd last choice ("Other") takes the whole row instead of half of it. */
+  .shell-triage-choice:last-of-type:nth-of-type(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .shell-triage-empty {
   margin: 0;
   color: var(--shell-text-dim);

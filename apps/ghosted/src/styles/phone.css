@@ -1,0 +1,140 @@
+/*
+ * Phone layout pass (Dec 2). Loaded last, so it only adds to the rules above it.
+ * Found on 390px and 320px captures of the live build:
+ *
+ * - The header put the three top buttons beside the sign. The buttons stacked into
+ *   a column and the sign was squeezed until "GHOSTED" broke as "GHOSTE / D".
+ *   Phones now get the buttons in one row on top and the sign on its own row,
+ *   sized so the word always fits on one line.
+ * - The street pulse pushed its word ("faint") onto a line of its own.
+ * - The list tabs wrapped as two tabs and one orphan. They are now three even columns.
+ * - The forecast's 7 / 30 / 90 day choices wrapped as two and one. Now an even row.
+ */
+
+@media (max-width: 760px) {
+  .gh-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding-block-start: 0;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .gh-topbar {
+    inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    padding: 12px 0 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  .gh-header .gh-sign-wrap {
+    padding: 14px 16px 12px;
+  }
+  .gh-header .gh-sign-wrap::before,
+  .gh-header .gh-sign-wrap::after {
+    block-size: 22px;
+  }
+  .gh-sign {
+    font-size: clamp(28px, 9.6vw, 56px);
+    white-space: nowrap;
+  }
+  .gh-tagline {
+    margin-block-start: 8px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  /* The pulse: line, label and word on one row; the line gives way first. */
+  .gh-pulse {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .gh-pulse-line {
+    flex: 1 1 auto;
+    min-inline-size: 48px;
+  }
+  .gh-pulse .gh-label,
+  .gh-pulse-word {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* The list tabs: three even columns. Glyph and count on top, the name under them. */
+  .gh-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-block-start: 20px;
+  }
+  .gh-tab {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 2px 6px;
+    min-inline-size: 0;
+    min-block-size: 56px;
+    padding: 8px 6px;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .gh-tab > span:not(.gh-nav-count):not(.gh-visually-hidden) {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Forecast: the three horizons as one even row. */
+  .gh-forecast {
+    padding: 16px 14px;
+  }
+  .gh-forecast-horizons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .gh-forecast-choice {
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 0;
+    padding: 0 6px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
+/* With the whole row to themselves, the top buttons keep their words down to 360px. */
+@media (360px <= width <= 420px) {
+  .gh-topbar-button span {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+  }
+  .gh-topbar-button {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* 360px and narrower: shorter letter spacing so short labels stay on one line. */
+@media (max-width: 360px) {
+  .gh-tagline {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .gh-hero .shell-counter-label {
+    letter-spacing: 0.04em;
+  }
+  .gh-dock .shell-time-machine-title {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .gh-tab {
+    font-size: 13px;
+  }
+}

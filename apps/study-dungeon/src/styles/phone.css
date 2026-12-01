@@ -1,0 +1,104 @@
+/*
+ * Phone layout pass (Dec 2). Loaded last, so it only adds to the rules above it.
+ * Found on 390px and 320px captures of the live build:
+ *
+ * - At 320px the top buttons wrapped, leaving "Sync" alone on a second row.
+ * - The logo broke as "Study / Dungeon" and the tagline lost a word to a new line.
+ * - The list tabs wrapped as two pills and one orphan. They are now three even columns.
+ * - Cards sat inside the scene's padding inside the page's padding, so the text column
+ *   was very narrow. The scene's padding is a little smaller on phones.
+ * - "Every fact you add..." and Add fact had no room between them and the tabs.
+ */
+
+@media (max-width: 640px) {
+  /* The list tabs: three even columns. */
+  .sd-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sd-tab {
+    justify-content: center;
+    min-width: 0;
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+
+  /* The hint, then Add fact and Import, with room before the tabs. */
+  .sd-world .sd-toolbar {
+    gap: 10px 12px;
+    margin-block-end: 6px;
+    padding-inline: 2px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sd-header {
+    gap: 8px;
+  }
+  .sd-header h1 {
+    font-size: clamp(30px, 10vw, 42px);
+    white-space: nowrap;
+  }
+  .sd-tagline {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .sd-header .sd-torch {
+    width: 24px;
+    height: 52px;
+  }
+
+  /* Tabs: the name, with its count under it, so "Graveyard" never squeezes. */
+  .sd-tab {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 56px;
+    border-radius: 14px;
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  .sd-scene {
+    padding: 12px 10px 22px;
+  }
+}
+
+/* 360px and narrower: the top buttons show only their icons (the words stay for screen readers). */
+@media (max-width: 360px) {
+  .sd-tagline {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .sd-topbar {
+    flex-wrap: nowrap;
+  }
+  .sd-topbar-button {
+    justify-content: center;
+    min-width: 44px;
+    padding: 8px 10px;
+  }
+  .sd-topbar-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/*
+ * The time machine, opened: ".shell-time-machine-slider" and "-controls" set grid-column: auto
+ * (dock.css) after naming their area, which pinned them to the first column on phones. The
+ * slider ended two-thirds across and the jumps stacked one per row. They span the dock again.
+ */
+@media (max-width: 760px) {
+  .sd-dock .shell-time-machine-slider,
+  .sd-dock .shell-time-machine-controls {
+    grid-column: 1 / -1;
+  }
+  .sd-dock[data-open] .shell-time-machine-controls {
+    gap: 8px;
+  }
+}

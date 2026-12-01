@@ -107,3 +107,28 @@ input[type="range"] { padding:0; accent-color:#ffd479 }
 .info .i-dot { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1px solid var(--acc); line-height:1 }
 .info[aria-expanded="true"] { background:transparent; color:var(--acc) }
 .info[aria-expanded="true"] .i-dot { background:var(--acc); color:#100e1a }
+
+/*
+ * Phone layout pass (Dec 2). At 390px the three step cards took a whole screen
+ * between them (number, title and text each centred on its own row), the three
+ * presets wrapped as two and one, and the footer links wrapped with 44px gaps.
+ */
+@media (max-width:600px) {
+  main { padding:16px 16px 40px }
+  .hero { padding:8px 0 4px }
+  .hero .lede { font-size:16px }
+  .how { gap:10px; margin:16px 0 8px }
+  .step { display:grid; grid-template-columns:44px minmax(0, 1fr); column-gap:14px; align-items:center; padding:12px 14px; text-align:left }
+  .step .num { grid-row:1 / span 2; align-self:start; width:40px; height:40px; font-size:20px }
+  .step h2 { margin:0 0 2px; font-size:17px }
+  .step p { font-size:15px; line-height:1.45 }
+  .presets { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:16px 0 8px }
+  .presets button { padding:8px 6px; font-size:14px; line-height:1.25 }
+  .blurb { margin:0 0 16px; font-size:15px }
+  .card { padding:14px }
+  .simple { padding:6px 14px 14px }
+  .creature { gap:12px }
+  .big-emoji { font-size:52px }
+  .controls { grid-template-columns:minmax(0, 1fr) 96px }
+  footer { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; line-height:1.4 }
+}

@@ -14,6 +14,8 @@ reports/
 docs/screenshots/*
 !docs/screenshots/study-dungeon-1280-*.png
 !docs/screenshots/ghosted-1280-*.png
+# Phone captures (390px and 320px) of the live builds with sample data, Dec 2.
+!docs/screenshots/phone/
 
 # Extra log screenshots (near-duplicates and small variants): kept locally, not committed.
 docs/log-images/extra/

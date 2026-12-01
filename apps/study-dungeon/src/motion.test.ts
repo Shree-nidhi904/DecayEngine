@@ -65,10 +65,10 @@ describe("the only animation in JS is the time machine's Play", () => {
 describe("the visuals are wired in", () => {
   const app = readFileSync(join(repo, "apps/study-dungeon/src/App.tsx"), "utf8")
 
-  it("App imports animations.css and layout.css (layout last, after the component styles)", () => {
+  it("App imports animations.css and layout.css (layout after the component styles, then only the phone pass)", () => {
     const imports = [...app.matchAll(/^import\s+"(\.\/styles\/[^"]+\.css)"/gm)].map((m) => m[1])
     expect(imports).toContain("./styles/animations.css")
-    expect(imports[imports.length - 1]).toBe("./styles/layout.css")
+    expect(imports.slice(-2)).toEqual(["./styles/layout.css", "./styles/phone.css"])
   })
 
   it("main.tsx renders Root with createEngine, so the engine is built inside the error handling", () => {

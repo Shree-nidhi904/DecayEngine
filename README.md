@@ -5,7 +5,7 @@
 ### A hospital for the things in your life: one engine for things that fade, die, and can be brought back.
 
 > Facts you studied. Friends you meant to call. They all decay the same way: quietly, until it is too late.
-> **Decay Engine is the one piece of logic that models that, written once.** Give it a policy (four small functions) and a skin, and you have a new app.
+> **Decay Engine is the one piece of logic that models that, written once.** Give it a policy (two thresholds and five small functions) and a skin, and you have a new app.
 
 **Start here: [decay-engine.pages.dev](https://decay-engine.pages.dev)**, one page with the pitch and every live app.
 
@@ -81,11 +81,13 @@ A fair question: why not put the decay maths inside each app? Because the maths 
 
 Two apps with opposite decay curves, a lab and a cross-app planner all run on it. That is the evidence it is a foundation and not a shared folder.
 
+**Why not Anki or a reminder app?** Anki schedules reviews and a reminder pings you on a date. Decay Engine tells you what you are about to lose, picks the best set to save for the time you have, and explains why something died. Study Dungeon even imports your Anki exports.
+
 ---
 
 ## The engine
 
-`packages/engine` is a small TypeScript library with no UI code and no runtime dependencies. It does not know what an item is. It does not know about studying, friends or food. An app plugs in by answering four questions about its items. The set of answers is called a **decay policy**:
+`packages/engine` is a small TypeScript library with no UI code and no runtime dependencies. It does not know what an item is. It does not know about studying, friends or food. An app plugs in by answering four questions about its items (plus a starting state, `init`, and two thresholds). The set of answers is called a **decay policy**:
 
 | Question | In code |
 |---|---|
@@ -108,6 +110,18 @@ In return, every app gets the same tools:
 | `forecast` | What will die within any horizon you give it |
 
 **The rule that keeps it honest:** the engine never imports an app. If an app needs the engine changed, the policy contract is wrong, and the contract gets fixed instead. A test reads the engine's source and fails on a clock, a browser call (outside one storage adapter), an app import, or a runtime dependency.
+
+### Use it in your own app
+
+A policy is two thresholds and five small functions (the milk example is in [docs/ADDING_A_POLICY.md](docs/ADDING_A_POLICY.md)). Hand it to the engine and you get the lists, history, forecast, Triage and Autopsy:
+
+```ts
+const engine = new DecayEngine(milkPolicy, new LocalStorageAdapter("milk"), () => crypto.randomUUID())
+engine.addItem({ payload: { label: "Milk", shelfLifeDays: 7 }, importance: 2, costMinutes: 1 }, Date.now())
+engine.triage(20, Date.now()) // the best set to save in 20 minutes
+```
+
+To try a policy without writing code, use [Policy Lab](https://decay-engine-lab.pages.dev).
 
 ### Three features every app gets for free
 

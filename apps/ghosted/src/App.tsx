@@ -144,6 +144,7 @@ import { ShareCard } from "./components/ShareCard"
 import { heroCaseOf } from "./components/Hero"
 import "./styles/layout.css"
 import "./styles/haunt.css"
+import "./styles/phone.css"
 
 /** The id of the polite live region that announces changes and storage problems. */
 export const ANNOUNCER_ID = "gh-announcer"

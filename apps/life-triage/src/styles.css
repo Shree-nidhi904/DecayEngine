@@ -99,3 +99,25 @@ main { max-width: 960px; display: grid; gap: 20px; padding: 32px 16px 64px }
 .tend { border-color: var(--pumpkin) }
 .account { margin: 12px 0 0 }
 footer { text-align: center }
+
+/*
+ * Phone layout pass (Dec 2). At 390px each pick ran the app tag, the name and the
+ * numbers together, so "5 min · health 29" broke mid-phrase onto the next line.
+ * Now: tag and name on one line, the numbers on their own line, the Open button
+ * full width under them.
+ */
+@media (max-width: 600px) {
+  main { gap: 16px; padding: 20px 14px 48px }
+  .lt-head .lede { font-size: 17px }
+  .lt-head .lede-small { font-size: 14px }
+  .lt-panel { padding: 16px 14px }
+  .pick { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px !important }
+  .pick > span:first-child,
+  .lt-col-fade .list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
+  .pick .tag, .lt-col-fade .tag { margin-right: 0 }
+  .pick .mut, .lt-col-fade .mut { flex-basis: 100%; margin-left: 0 }
+  .pick .tend { justify-content: center }
+  .tend span[aria-hidden="true"] { margin-left: 6px }
+  .controls { grid-template-columns: minmax(0, 1fr) 104px }
+  .lt-result .verdict { font-size: 23px; line-height: 1.3 }
+}
