@@ -273,15 +273,16 @@ export const memoryModelText = {
   memoryTitle: "On: memory model",
   memory: [
     "A right answer helps most when the fact was nearly forgotten. Review it again straight away and it barely grows.",
-    "A wrong answer cuts how long it lasts to less than half, and marks the fact as harder.",
-    "Harder facts grow more slowly, until you get them right again.",
+    "A wrong answer makes the fact come back much sooner.",
+    "Each fact learns from your answers how hard it is for you, and hard facts grow more slowly.",
   ],
   /** A worked example (feedback list, point 15): the same fact and the same right answer under each rule. */
   exampleTitle: "Example: a fact that lasts about 10 days",
   exampleStandard: (days: number) => `Standard: after a right answer, it lasts about ${days} days.`,
   exampleLate: (days: number) => `Memory model, answered when it was nearly forgotten: about ${days} days.`,
   exampleEarly: (days: number) => `Memory model, answered straight away: about ${days} days.`,
-  honest: "The numbers are hand-picked. This is not FSRS and is not fitted to anyone's data.",
+  honest:
+    "This is FSRS-6, an open-source memory model, with its published default numbers. On 29 million reviews from other learners, it predicted how much people remember far better than the standard rule.",
   /** Said when the choice cannot be saved (extensions Requirement 3.5). */
   notSaved: "This choice could not be saved in this browser, so nothing changed.",
 } as const

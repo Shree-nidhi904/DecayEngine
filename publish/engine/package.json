@@ -1,0 +1,26 @@
+{
+  "name": "decay-engine",
+  "version": "0.1.0",
+  "description": "One engine for things that fade: health, states, history, forecast, an exact time-budget triage and an autopsy, for anything that decays. You supply the decay rules.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "keywords": ["decay", "spaced-repetition", "forgetting-curve", "triage", "knapsack", "lifecycle", "reminders"],
+  "repository": { "type": "git", "url": "git+https://github.com/Shree-nidhi904/DecayEngine.git", "directory": "packages/engine" },
+  "homepage": "https://github.com/Shree-nidhi904/DecayEngine#readme",
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke": "node smoke.mjs",
+    "prepublishOnly": "node build.mjs && node smoke.mjs"
+  }
+}

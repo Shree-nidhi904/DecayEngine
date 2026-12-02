@@ -19,8 +19,10 @@ describe("MemoryModelToggle", () => {
   })
 
   // Extensions spec, Requirements 4.1 and 15.1: the help text is honest about what the model is.
-  it("says the numbers are hand-picked, that it is not FSRS and not fitted to data, and that the page reloads", () => {
-    expect(memoryModelText.honest).toBe("The numbers are hand-picked. This is not FSRS and is not fitted to anyone's data.")
+  it("says it is FSRS-6 with its published default numbers, how it was tested, and that the page reloads", () => {
+    expect(memoryModelText.honest).toBe(
+      "This is FSRS-6, an open-source memory model, with its published default numbers. On 29 million reviews from other learners, it predicted how much people remember far better than the standard rule."
+    )
     expect(memoryModelText.help).toContain("Your facts are kept; the page reloads.")
     render(<MemoryModelToggle enabled={false} onChange={() => {}} />)
     expect(screen.getByText(memoryModelText.honest)).toBeTruthy()
@@ -34,11 +36,14 @@ describe("MemoryModelToggle", () => {
     rerender(<MemoryModelToggle enabled onChange={() => {}} />)
     expect(current()).toBe(memoryModelText.memoryTitle)
   })
-  it("shows a worked example computed from the real rule: 20 days standard, 23 when nearly forgotten, 11 straight away", () => {
+  // FSRS-6 by hand: 10 days is stability 10 / 1.6927 = 5.908 days; a right answer at 75% recall gives
+  // 5.908 x (1 + e^1.8722 x 6 x 5.908^-0.1666 x (e^(0.25 x 0.796) - 1)) = 43.6 days of stability, 73.9 on the
+  // health bar; at 99% recall it gives 7.28, 12.3 on the health bar.
+  it("shows a worked example computed from the real rule: 20 days standard, 74 when nearly forgotten, 12 straight away", () => {
     render(<MemoryModelToggle enabled={false} onChange={() => {}} />)
     expect(screen.getByText(memoryModelText.exampleStandard(20))).toBeTruthy()
-    expect(screen.getByText(memoryModelText.exampleLate(23))).toBeTruthy()
-    expect(screen.getByText(memoryModelText.exampleEarly(11))).toBeTruthy()
+    expect(screen.getByText(memoryModelText.exampleLate(74))).toBeTruthy()
+    expect(screen.getByText(memoryModelText.exampleEarly(12))).toBeTruthy()
   })
   it("uses no jargon in the plain-words lines", () => {
     for (const line of [...memoryModelText.standard, ...memoryModelText.memory, memoryModelText.help, memoryModelText.exampleTitle]) {

@@ -113,9 +113,17 @@ In return, every app gets the same tools:
 
 ### Use it in your own app
 
+The engine is on npm as [`decay-engine`](https://www.npmjs.com/package/decay-engine):
+
+```bash
+npm install decay-engine
+```
+
 A policy is two thresholds and five small functions (the milk example is in [docs/ADDING_A_POLICY.md](docs/ADDING_A_POLICY.md)). Hand it to the engine and you get the lists, history, forecast, Triage and Autopsy:
 
 ```ts
+import { DecayEngine, LocalStorageAdapter } from "decay-engine"
+
 const engine = new DecayEngine(milkPolicy, new LocalStorageAdapter("milk"), () => crypto.randomUUID())
 engine.addItem({ payload: { label: "Milk", shelfLifeDays: 7 }, importance: 2, costMinutes: 1 }, Date.now())
 engine.triage(20, Date.now()) // the best set to save in 20 minutes
@@ -168,7 +176,7 @@ Built from its own spec ([`.kiro/specs/haunt-pass`](.kiro/specs/haunt-pass/requi
 
 A fact you keep getting right earns a longer half-life, so you see it less often. A fact you keep missing comes back sooner.
 
-**More.** A second, optional **Memory model** policy (spacing effect and per-fact difficulty), import from pasted lines, CSV and Anki exports, and the three lists (the Crypt, the Dungeon and the Graveyard) are described in [docs/STUDY_DUNGEON.md](docs/STUDY_DUNGEON.md).
+**More.** A second, optional **Memory model** policy (FSRS-6, chosen by a held-out test on 165,020 learners' reviews: [docs/MEMORY_RESEARCH.md](docs/MEMORY_RESEARCH.md)), import from pasted lines, CSV and Anki exports, and the three lists (the Crypt, the Dungeon and the Graveyard) are described in [docs/STUDY_DUNGEON.md](docs/STUDY_DUNGEON.md).
 
 ## App 2: Ghosted
 
@@ -300,6 +308,7 @@ The suites are not just example assertions:
 - **Outcome tests** check exact results, for example: "a Ghosted contact with a 30-day rhythm goes dark just after day 81 if you never get in touch".
 - **Source checks** read the code itself: the engine imports no app and reads no clock, and the apps make no network call by default.
 - **Build checks** run every production build and the default bundles.
+- **Accessibility:** Lighthouse accessibility is 100 on all five sites, mobile and desktop, and an axe audit of 13 states (dialogs open included) at two widths found one reviewed exception. Details: [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
 Details: [docs/TESTING.md](docs/TESTING.md).
 
@@ -307,15 +316,15 @@ Details: [docs/TESTING.md](docs/TESTING.md).
 |---|---|
 | Engine | 701 |
 | Shell | 171 |
-| Study Dungeon | 899 |
+| Study Dungeon | 917 |
 | Ghosted | 1,112 |
 | Policy Lab | 48 |
 | Life Triage (package and app) | 72 |
 | Insight | 74 |
 | Persist, PWA, Cloud | 149 |
-| **Total** | **3,226** |
+| **Total** | **3,244** |
 
-Counts are from a full, passing run of `bash scripts/check.sh` on Dec 1.
+Counts are from a full, passing run of `bash scripts/check.sh` on Dec 2.
 
 `bash scripts/check.sh` runs all of it: install, the engine-unchanged check, every typecheck, every test suite, every production build, a check on the default bundles, and the landing page. The same script runs in [CI](.github/workflows/check.yml) on every push.
 

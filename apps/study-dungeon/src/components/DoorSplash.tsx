@@ -11,6 +11,9 @@ import { Torch } from "./art/Scenery"
 
 const SEEN_KEY = "study-dungeon:door-seen"
 
+/** How long the closed doors wait before opening by themselves. Kept short: no long cutscenes. */
+export const DOOR_AUTO_OPEN_MS = 2000
+
 function shouldShow(): boolean {
   try {
     if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false
@@ -27,7 +30,7 @@ export function DoorSplash() {
   useEffect(() => {
     if (stage !== "closed") return
     button.current?.focus()
-    const auto = setTimeout(() => setStage("open"), 4500)
+    const auto = setTimeout(() => setStage("open"), DOOR_AUTO_OPEN_MS)
     return () => clearTimeout(auto)
   }, [stage])
 
@@ -47,7 +50,7 @@ export function DoorSplash() {
     <div className="sd-door" data-stage={stage}>
       <div className="sd-door-leaf sd-door-left" aria-hidden="true" />
       <div className="sd-door-leaf sd-door-right" aria-hidden="true" />
-      <div className="sd-door-ui">
+      <div className="sd-door-ui" role="region" aria-label={doorText.title}>
         <div className="sd-door-torches" aria-hidden="true">
           <Torch />
           <Torch />

@@ -3,7 +3,7 @@
 // (docs/design/study-dungeon-visual-pass.md), not from running the code.
 
 import { describe, expect, it } from "vitest"
-import { CREATURES, CREATURE_KINDS, FERAL_BELOW, creatureOf, moodOf, nameCreatures, quipOf, urgencyOf } from "./creatures"
+import { CREATURES, CREATURE_KINDS, FERAL_BELOW, MOODS, creatureOf, moodOf, nameCreatures, quipOf, urgencyOf } from "./creatures"
 
 describe("creatureOf", () => {
   it("gives the same id the same creature every time", () => {
@@ -44,7 +44,7 @@ describe("moodOf: the mood rule from the brief", () => {
   })
 
   it("every mood has a line to say", () => {
-    for (const mood of ["sleep", "worried", "feral", "happy"] as const) expect(quipOf(mood)).not.toBe("")
+    for (const mood of MOODS) expect(quipOf(mood)).not.toBe("")
   })
 })
 

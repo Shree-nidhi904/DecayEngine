@@ -9,7 +9,8 @@
    - A monster icon shakes once when its card is pointed at or focused.
    - Bats cross the header; the fog drifts; the crypt's z z pulses.
    - Cards pop in; graves rise. In a fight the creature pops in, is
-     squished by a right answer, lunges at a wrong one; a resurrected one
+     recoils from a right answer, collapses after a quick one (a critical
+     hit), lunges at a wrong one; a resurrected one
      rises. A wrong answer shakes the dialog. */
 
 @keyframes sd-flicker {
@@ -154,6 +155,37 @@
   100% {
     transform: scale(0.1, 1.6) translateY(-40px);
     opacity: 0;
+  }
+}
+
+@keyframes sd-recoil {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(14px) rotate(8deg) scale(0.92);
+  }
+  50% {
+    transform: translateX(-6px) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sd-collapse {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-10px) scale(1.08, 0.94);
+  }
+  100% {
+    transform: translateY(10px) scale(1.15, 0.7);
+    opacity: 0.75;
   }
 }
 
@@ -615,6 +647,15 @@
     animation: sd-lunge 0.35s 1;
   }
 
+  .sd-foe[data-fx="recoil"] .sd-foe-art {
+    animation: sd-recoil 0.5s ease-out 1;
+  }
+
+  .sd-foe[data-fx="collapse"] .sd-foe-art {
+    transform-origin: 50% 100%;
+    animation: sd-collapse 0.6s ease-in 0.15s 1 forwards;
+  }
+
   .sd-dialog[data-result="incorrect"],
   .sd-dialog[data-result="stays-dead"] {
     animation: sd-hit 0.4s 1;
@@ -810,6 +851,8 @@
   .sd-foe[data-fx="squish"] .sd-foe-art,
   .sd-foe[data-fx="rise"] .sd-foe-art,
   .sd-foe[data-fx="lunge"] .sd-foe-art,
+  .sd-foe[data-fx="recoil"] .sd-foe-art,
+  .sd-foe[data-fx="collapse"] .sd-foe-art,
   .sd-dialog[data-result="incorrect"],
   .sd-dialog[data-result="stays-dead"],
   .sd-ember,

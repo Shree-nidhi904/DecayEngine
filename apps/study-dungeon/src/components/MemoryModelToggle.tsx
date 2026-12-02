@@ -4,9 +4,9 @@
 
 import { useId } from "react"
 import { memoryModelText } from "../wording"
-import { DEFAULT_DIFFICULTY as MIDDLE_DIFFICULTY, grownHalfLife } from "../policy-memory"
+import { DEFAULT_DIFFICULTY as MIDDLE_DIFFICULTY, grownHalfLife, RECALL_AT_DEAD } from "../policy-memory"
 
-/** The fact in the worked example. The default policy doubles it; grownHalfLife is the developer's own formula. */
+/** The fact in the worked example. The default policy doubles it; the memory model is FSRS-6 (policy-memory.ts). */
 const EXAMPLE_DAYS = 10
 
 export interface MemoryModelToggleProps {
@@ -44,8 +44,8 @@ export function MemoryModelToggle({ enabled, onChange }: MemoryModelToggleProps)
         <p className="sd-model-title">{memoryModelText.exampleTitle}</p>
         <ul>
           <li>{memoryModelText.exampleStandard(EXAMPLE_DAYS * 2)}</li>
-          <li>{memoryModelText.exampleLate(Math.round(grownHalfLife(EXAMPLE_DAYS, MIDDLE_DIFFICULTY, 0.4)))}</li>
-          <li>{memoryModelText.exampleEarly(Math.round(grownHalfLife(EXAMPLE_DAYS, MIDDLE_DIFFICULTY, 0.95)))}</li>
+          <li>{memoryModelText.exampleLate(Math.round(grownHalfLife(EXAMPLE_DAYS, MIDDLE_DIFFICULTY, RECALL_AT_DEAD + 0.05)))}</li>
+          <li>{memoryModelText.exampleEarly(Math.round(grownHalfLife(EXAMPLE_DAYS, MIDDLE_DIFFICULTY, 0.99)))}</li>
         </ul>
       </div>
       <p className="sd-notify-note">{memoryModelText.honest}</p>

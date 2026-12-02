@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="610" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="260.0" y="28" text-anchor="middle" font-size="15" font-weight="bold">Calibration on held-out data (split by user (separate files))</text>
+<line x1="60" y1="460.0" x2="460" y2="460.0" stroke="#eeeeee"/>
+<text x="52" y="464.0" text-anchor="end">0%</text>
+<text x="60.0" y="478" text-anchor="middle">0%</text>
+<line x1="60" y1="380.0" x2="460" y2="380.0" stroke="#eeeeee"/>
+<text x="52" y="384.0" text-anchor="end">20%</text>
+<text x="140.0" y="478" text-anchor="middle">20%</text>
+<line x1="60" y1="300.0" x2="460" y2="300.0" stroke="#eeeeee"/>
+<text x="52" y="304.0" text-anchor="end">40%</text>
+<text x="220.0" y="478" text-anchor="middle">40%</text>
+<line x1="60" y1="220.0" x2="460" y2="220.0" stroke="#eeeeee"/>
+<text x="52" y="224.0" text-anchor="end">60%</text>
+<text x="300.0" y="478" text-anchor="middle">60%</text>
+<line x1="60" y1="140.0" x2="460" y2="140.0" stroke="#eeeeee"/>
+<text x="52" y="144.0" text-anchor="end">80%</text>
+<text x="380.0" y="478" text-anchor="middle">80%</text>
+<line x1="60" y1="60.0" x2="460" y2="60.0" stroke="#eeeeee"/>
+<text x="52" y="64.0" text-anchor="end">100%</text>
+<text x="460.0" y="478" text-anchor="middle">100%</text>
+<line x1="60" y1="460" x2="460" y2="60" stroke="#999999" stroke-dasharray="5 4"/>
+<text x="260.0" y="506" text-anchor="middle">Predicted recall</text>
+<text x="16" y="260.0" text-anchor="middle" transform="rotate(-90 16 260.0)">Recalled</text>
+<polyline points="125.2,100.8 150.4,229.8 197.7,151.0 236.7,121.7 282.9,131.7 319.8,110.2 351.3,109.6 402.1,112.8 440.9,93.7" fill="none" stroke="#d1495b" stroke-width="2"/>
+<circle cx="125.2" cy="100.8" r="3.5" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="150.4" cy="229.8" r="7.9" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="197.7" cy="151.0" r="6.6" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="236.7" cy="121.7" r="7.0" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="282.9" cy="131.7" r="9.4" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="319.8" cy="110.2" r="6.6" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="351.3" cy="109.6" r="7.9" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="402.1" cy="112.8" r="5.6" fill="#d1495b" fill-opacity="0.6"/>
+<circle cx="440.9" cy="93.7" r="5.4" fill="#d1495b" fill-opacity="0.6"/>
+<rect x="60" y="530" width="14" height="14" fill="#d1495b"/>
+<text x="82" y="542">Study Dungeon default (shipped)</text>
+<polyline points="79.3,313.8 125.3,297.3 164.5,281.8 204.9,268.8 245.5,247.9 282.6,208.1 322.5,162.9 360.3,129.2 400.0,113.9 441.8,107.8" fill="none" stroke="#00798c" stroke-width="2"/>
+<circle cx="79.3" cy="313.8" r="3.5" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="125.3" cy="297.3" r="3.6" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="164.5" cy="281.8" r="3.8" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="204.9" cy="268.8" r="4.2" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="245.5" cy="247.9" r="5.3" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="282.6" cy="208.1" r="6.5" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="322.5" cy="162.9" r="8.0" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="360.3" cy="129.2" r="8.8" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="400.0" cy="113.9" r="9.0" fill="#00798c" fill-opacity="0.6"/>
+<circle cx="441.8" cy="107.8" r="8.4" fill="#00798c" fill-opacity="0.6"/>
+<rect x="60" y="560" width="14" height="14" fill="#00798c"/>
+<text x="82" y="572">Study Dungeon shape, refitted, exponential</text>
+<polyline points="211.7,317.2 249.7,275.4 281.9,239.2 324.9,191.0 363.5,152.0 399.8,121.4 427.1,92.6" fill="none" stroke="#edae49" stroke-width="2"/>
+<circle cx="211.7" cy="317.2" r="3.4" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="249.7" cy="275.4" r="4.8" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="281.9" cy="239.2" r="7.1" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="324.9" cy="191.0" r="5.3" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="363.5" cy="152.0" r="7.8" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="399.8" cy="121.4" r="11.2" fill="#edae49" fill-opacity="0.6"/>
+<circle cx="427.1" cy="92.6" r="8.2" fill="#edae49" fill-opacity="0.6"/>
+<rect x="60" y="590" width="14" height="14" fill="#edae49"/>
+<text x="82" y="602">FSRS-6, refitted (train only)</text>
+</svg>

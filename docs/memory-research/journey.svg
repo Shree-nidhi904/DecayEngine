@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="180" viewBox="0 0 1160 180" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1160" height="180" fill="#ffffff"/>
+<text x="580.0" y="30.0" font-size="18" text-anchor="middle" fill="#1f2430" font-weight="bold">How the memory model was chosen</text>
+<rect x="12" y="52" width="168" height="112" rx="10" fill="#6b7280" fill-opacity="0.12" stroke="#6b7280" stroke-width="2"/>
+<text x="96.0" y="78.0" font-size="15" text-anchor="middle" fill="#6b7280" font-weight="bold">The start</text>
+<text x="96.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">Two hand-picked</text>
+<text x="96.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">memory rules,</text>
+<text x="96.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">never checked</text>
+<path d="M 184 108 L 206 108 M 200 102 L 206 108 L 200 114" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="210" y="52" width="168" height="112" rx="10" fill="#30638e" fill-opacity="0.12" stroke="#30638e" stroke-width="2"/>
+<text x="294.0" y="78.0" font-size="15" text-anchor="middle" fill="#30638e" font-weight="bold">1. Duolingo</text>
+<text x="294.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">13 million practice</text>
+<text x="294.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">sessions: recall too</text>
+<text x="294.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">flat to judge</text>
+<path d="M 382 108 L 404 108 M 398 102 L 404 108 L 398 114" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="408" y="52" width="168" height="112" rx="10" fill="#00798c" fill-opacity="0.12" stroke="#00798c" stroke-width="2"/>
+<text x="492.0" y="78.0" font-size="15" text-anchor="middle" fill="#00798c" font-weight="bold">2. MaiMemo</text>
+<text x="492.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">193 million reviews:</text>
+<text x="492.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">real forgetting,</text>
+<text x="492.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">full histories</text>
+<path d="M 580 108 L 602 108 M 596 102 L 602 108 L 596 114" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="606" y="52" width="168" height="112" rx="10" fill="#edae49" fill-opacity="0.12" stroke="#edae49" stroke-width="2"/>
+<text x="690.0" y="78.0" font-size="15" text-anchor="middle" fill="#edae49" font-weight="bold">3. Audit</text>
+<text x="690.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">Checked our own</text>
+<text x="690.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">experiment: two</text>
+<text x="690.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">problems fixed</text>
+<path d="M 778 108 L 800 108 M 794 102 L 800 108 L 794 114" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="804" y="52" width="168" height="112" rx="10" fill="#8d6a9f" fill-opacity="0.12" stroke="#8d6a9f" stroke-width="2"/>
+<text x="888.0" y="78.0" font-size="15" text-anchor="middle" fill="#8d6a9f" font-weight="bold">4. Fair test</text>
+<text x="888.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">165,020 unseen</text>
+<text x="888.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">learners, 9 models,</text>
+<text x="888.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">error bars</text>
+<path d="M 976 108 L 998 108 M 992 102 L 998 108 L 992 114" stroke="#6b7280" stroke-width="2" fill="none"/>
+<rect x="1002" y="52" width="168" height="112" rx="10" fill="#3b8f5a" fill-opacity="0.12" stroke="#3b8f5a" stroke-width="2"/>
+<text x="1086.0" y="78.0" font-size="15" text-anchor="middle" fill="#3b8f5a" font-weight="bold">5. Decision</text>
+<text x="1086.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">FSRS-6 becomes</text>
+<text x="1086.0" y="120.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">Study Dungeon's</text>
+<text x="1086.0" y="138.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">memory model</text>
+</svg>

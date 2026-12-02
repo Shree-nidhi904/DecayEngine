@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="600" height="420" fill="#ffffff"/>
+<text x="300.0" y="28.0" font-size="15" text-anchor="middle" fill="#1f2430" font-weight="bold">MaiMemo: real forgetting, and harder words fade faster</text>
+<line x1="70" y1="330.0" x2="470" y2="330.0" stroke="#e5e7eb"/>
+<text x="62.0" y="334.0" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">30%</text>
+<line x1="70" y1="291.4" x2="470" y2="291.4" stroke="#e5e7eb"/>
+<text x="62.0" y="295.4" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">40%</text>
+<line x1="70" y1="252.9" x2="470" y2="252.9" stroke="#e5e7eb"/>
+<text x="62.0" y="256.9" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">50%</text>
+<line x1="70" y1="214.3" x2="470" y2="214.3" stroke="#e5e7eb"/>
+<text x="62.0" y="218.3" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">60%</text>
+<line x1="70" y1="175.7" x2="470" y2="175.7" stroke="#e5e7eb"/>
+<text x="62.0" y="179.7" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">70%</text>
+<line x1="70" y1="137.1" x2="470" y2="137.1" stroke="#e5e7eb"/>
+<text x="62.0" y="141.1" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">80%</text>
+<line x1="70" y1="98.6" x2="470" y2="98.6" stroke="#e5e7eb"/>
+<text x="62.0" y="102.6" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">90%</text>
+<line x1="70" y1="60.0" x2="470" y2="60.0" stroke="#e5e7eb"/>
+<text x="62.0" y="64.0" font-size="12" text-anchor="end" fill="#6b7280" font-weight="normal">100%</text>
+<text x="70.0" y="348.0" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">1</text>
+<text x="270.0" y="348.0" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">2</text>
+<text x="470.0" y="348.0" font-size="12" text-anchor="middle" fill="#6b7280" font-weight="normal">3</text>
+<line x1="70" y1="330" x2="470" y2="330" stroke="#6b7280"/>
+<text x="270.0" y="370.0" font-size="13" text-anchor="middle" fill="#1f2430" font-weight="normal">Days after first seeing the word</text>
+<text x="18" y="195.0" font-size="13" text-anchor="middle" fill="#1f2430" transform="rotate(-90 18 195.0)">Share recalled</text>
+<polyline points="70.0,105.4 270.0,125.7 470.0,145.0" fill="none" stroke="#3b8f5a" stroke-width="2.5"/>
+<circle cx="70.0" cy="105.4" r="4" fill="#3b8f5a"/>
+<circle cx="270.0" cy="125.7" r="4" fill="#3b8f5a"/>
+<circle cx="470.0" cy="145.0" r="4" fill="#3b8f5a"/>
+<polyline points="70.0,147.8 270.0,191.5" fill="none" stroke="#00798c" stroke-width="2.5"/>
+<circle cx="70.0" cy="147.8" r="4" fill="#00798c"/>
+<circle cx="270.0" cy="191.5" r="4" fill="#00798c"/>
+<polyline points="70.0,185.6 270.0,218.0" fill="none" stroke="#30638e" stroke-width="2.5"/>
+<circle cx="70.0" cy="185.6" r="4" fill="#30638e"/>
+<circle cx="270.0" cy="218.0" r="4" fill="#30638e"/>
+<polyline points="70.0,223.8 270.0,277.0" fill="none" stroke="#edae49" stroke-width="2.5"/>
+<circle cx="70.0" cy="223.8" r="4" fill="#edae49"/>
+<circle cx="270.0" cy="277.0" r="4" fill="#edae49"/>
+<polyline points="70.0,262.4 270.0,312.0" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<circle cx="70.0" cy="262.4" r="4" fill="#d1495b"/>
+<circle cx="270.0" cy="312.0" r="4" fill="#d1495b"/>
+<rect x="490" y="80" width="14" height="14" rx="3" fill="#3b8f5a"/>
+<text x="512.0" y="92.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">difficulty 1</text>
+<rect x="490" y="102" width="14" height="14" rx="3" fill="#00798c"/>
+<text x="512.0" y="114.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">difficulty 3</text>
+<rect x="490" y="124" width="14" height="14" rx="3" fill="#30638e"/>
+<text x="512.0" y="136.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">difficulty 5</text>
+<rect x="490" y="146" width="14" height="14" rx="3" fill="#edae49"/>
+<text x="512.0" y="158.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">difficulty 7</text>
+<rect x="490" y="168" width="14" height="14" rx="3" fill="#d1495b"/>
+<text x="512.0" y="180.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">difficulty 9</text>
+<text x="300.0" y="408.0" font-size="11" text-anchor="middle" fill="#6b7280" font-weight="normal">Words seen once, then reviewed 1 to 3 days later (the app rarely waits longer). At least 100 reviews per point.</text>
+</svg>

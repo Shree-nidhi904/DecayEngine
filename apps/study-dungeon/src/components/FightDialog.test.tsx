@@ -157,4 +157,64 @@ describe("FightDialog", () => {
     )
     expect(onWrite).toHaveBeenCalledTimes(1) // the death was saved
   })
+
+  describe("the creature's pose after the answer", () => {
+    // The clock moves between opening the fight and answering, so the
+    // critical hit (a right answer within CRIT_MS) can be on or off.
+    function fight(secondsToAnswer: number) {
+      const { engine, add, viewOf } = makeEngine()
+      add("f1", "solid", day(0))
+      const fact = viewOf("f1", day(3))
+      let t = day(3)
+      render(<FightDialog engine={engine} now={() => t} fact={fact} onWrite={vi.fn()} onClose={vi.fn()} />)
+      const foe = () => document.querySelector(".sd-foe")!
+      const art = () => foe().querySelector("svg")!
+      return {
+        engine,
+        foe,
+        art,
+        later: () => (t = day(3) + secondsToAnswer * 1000),
+        user: userEvent.setup(),
+      }
+    }
+
+    it("before the answer it shows its mood from the fact and pops in", async () => {
+      const { foe, art, user } = fight(10)
+      expect(art().getAttribute("data-mood")).toBe("sleep") // alive on day 3
+      expect(foe().getAttribute("data-fx")).toBe("popin")
+      await user.click(button("Show answer"))
+      expect(art().getAttribute("data-mood")).toBe("sleep") // showing the answer is not a hit
+    })
+
+    it("a slow right answer lands a hit: hit pose, recoil motion", async () => {
+      const { engine, foe, art, later, user } = fight(10) // 10 s > CRIT_MS
+      await user.click(button("Show answer"))
+      later()
+      await user.click(button("I knew it"))
+      expect(engine.history("f1").map((e) => e.type)).toEqual(["created", "tended"])
+      expect(art().getAttribute("data-mood")).toBe("hit")
+      expect(foe().getAttribute("data-fx")).toBe("recoil")
+      expect(art().getAttribute("aria-hidden")).toBe("true")
+      expect(screen.queryByText("Critical!")).toBeNull()
+    })
+
+    it("a quick right answer (the critical hit) knocks it flat: defeated pose, collapse motion", async () => {
+      const { foe, art, later, user } = fight(2) // 2 s ≤ CRIT_MS
+      await user.click(button("Show answer"))
+      later()
+      await user.click(button("I knew it"))
+      expect(art().getAttribute("data-mood")).toBe("defeated")
+      expect(foe().getAttribute("data-fx")).toBe("collapse")
+      expect(art().getAttribute("aria-hidden")).toBe("true")
+    })
+
+    it("a wrong answer still turns it feral and it lunges", async () => {
+      const { foe, art, later, user } = fight(2)
+      await user.click(button("Show answer"))
+      later()
+      await user.click(button("I forgot"))
+      expect(art().getAttribute("data-mood")).toBe("feral")
+      expect(foe().getAttribute("data-fx")).toBe("lunge")
+    })
+  })
 })

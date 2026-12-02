@@ -8,8 +8,9 @@
 // - a shaky fact starts with a 5-day half-life; on day 6 its health is
 //   100 × 0.5^(6/5) ≈ 43.5, so it is weak and can be fought;
 // - doubling policy: a right answer makes the half-life 10;
-// - memory model: a right answer makes it grownHalfLife(5, 5, 0.435...),
-//   which is more than 5 and is not 10.
+// - memory model (FSRS-6): the same fact starts from FSRS's "Hard" stability; on day 6
+//   it is weak, and a right answer gives FSRS's next stability for the recall at
+//   that moment (longer, and not a doubling); a wrong one gives a shorter one.
 
 import "../test/dialog-polyfill"
 import { afterEach, describe, expect, it } from "vitest"
@@ -17,7 +18,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { DecayEngine, InMemoryAdapter, type DecayPolicy } from "@decay-engine/engine"
 import { FightDialog } from "./FightDialog"
 import { studyDungeonPolicy, type FactPayload, type FactPolicyData, type ReviewEvent } from "../policy"
-import { grownHalfLife, memoryPolicy } from "../policy-memory"
+import { halfLifeOf, memoryPolicy, nextStability, recallFromHealth, stabilityOf } from "../policy-memory"
 import type { ModelName } from "../policy-select"
 import { T0, day } from "../test/fixtures"
 
@@ -73,16 +74,22 @@ describe("FightDialog result text by model", () => {
     expect(r.result).toBe("Correct! Health → 100, half-life longer")
     expect(r.quip).toBe("Defeated. It sleeps longer now.")
     expect(`${r.result} ${r.quip}`).not.toMatch(/doubled|twice/)
-    const expected = grownHalfLife(5, 5, r.fact.health / 100)
+    expect(r.fact.state).toBe("weak")
+    const before = r.fact.policyData
+    const s = stabilityOf(before.halfLifeDays)
+    const expected = halfLifeOf(nextStability(s, before.difficulty!, recallFromHealth(r.fact.health), true))
     expect(r.after.policyData.halfLifeDays).toBeCloseTo(expected, 9)
-    expect(expected).toBeGreaterThan(5)
-    expect(expected).not.toBeCloseTo(10, 3)
+    expect(expected).toBeGreaterThan(before.halfLifeDays)
+    expect(expected).not.toBeCloseTo(before.halfLifeDays * 2, 3)
   })
 
-  it("memory model: a wrong answer says shorter, never halved, and the half-life is 0.4 of what it was", () => {
+  it("memory model: a wrong answer says shorter, never halved, and the half-life is FSRS's lapse stability", () => {
     const r = fight(memoryPolicy, "memory", false)
     expect(r.result).toBe("Incorrect. Health → 45, half-life shorter")
     expect(r.result).not.toMatch(/halved/)
-    expect(r.after.policyData.halfLifeDays).toBeCloseTo(2, 9)
+    const before = r.fact.policyData
+    const s = stabilityOf(before.halfLifeDays)
+    expect(r.after.policyData.halfLifeDays).toBeCloseTo(halfLifeOf(nextStability(s, before.difficulty!, recallFromHealth(r.fact.health), false)), 9)
+    expect(r.after.policyData.halfLifeDays).toBeLessThan(before.halfLifeDays)
   })
 })

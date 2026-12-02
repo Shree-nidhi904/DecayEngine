@@ -17,8 +17,13 @@ export type CreatureKind = "slime" | "bat" | "imp" | "eye"
  * worried: weak, health at or above FERAL_BELOW.
  * feral: weak and below FERAL_BELOW, or a dead fact rising for a challenge.
  * happy: just answered right.
+ * hit: just answered right in a fight; it reels from the blow.
+ * defeated: answered right quickly (a critical hit); knocked flat.
  */
-export type Mood = "sleep" | "worried" | "feral" | "happy"
+export type Mood = "sleep" | "worried" | "feral" | "happy" | "hit" | "defeated"
+
+/** Every mood, in the order above (tests draw each one). */
+export const MOODS: readonly Mood[] = ["sleep", "worried", "feral", "happy", "hit", "defeated"]
 
 export const CREATURE_KINDS: readonly CreatureKind[] = ["slime", "bat", "imp", "eye"]
 
@@ -129,6 +134,10 @@ export function quipOf(mood: Mood): string {
       return "Ahh. I feel strong again."
     case "sleep":
       return "Zzz… do not wake me yet."
+    case "hit":
+      return "Oof. You do remember me."
+    case "defeated":
+      return "Ugh… beaten. Back to sleep."
   }
 }
 

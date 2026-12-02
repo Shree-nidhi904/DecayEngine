@@ -2,6 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { Root } from "./Root";
 import { DoorSplash } from "./components/DoorSplash";
+import { UserTestTimer } from "./components/UserTestTimer";
+import { timerOn } from "./user-test-timer";
 import { createEngine } from "./engine-instance";
 import { registerApp } from "./pwa";
 import { readTendId, withoutTend } from "./tend-link";
@@ -55,6 +57,8 @@ createRoot(rootElement).render(
     {/* Task L6: the first look after the first sample load (Requirement 25.11). */}
     <Root createEngine={createEngine} storage={browserStorage()} appProps={{ tendId }} />
     <DoorSplash />
+    {/* Only with ?firstlook=1: times a new person's first action (docs/user-test/first-look.md). */}
+    {timerOn(window.location.search) && <UserTestTimer />}
   </React.StrictMode>,
 );
 

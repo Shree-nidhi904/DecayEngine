@@ -158,7 +158,17 @@ export function FightDialog({
         </h2>
         <DialogFoe
           fact={fact}
-          mood={step === "correct" ? "happy" : step === "incorrect" || step === "died" ? "feral" : moodOf(fact.state, fact.health)}
+          // A right answer lands a blow (hit); a quick one, the critical hit,
+          // knocks it flat (defeated). Both only after the engine saved it.
+          mood={
+            step === "correct"
+              ? crit
+                ? "defeated"
+                : "hit"
+              : step === "incorrect" || step === "died"
+                ? "feral"
+                : moodOf(fact.state, fact.health)
+          }
           quip={
             step === "correct"
               ? results.quipRight
@@ -166,7 +176,7 @@ export function FightDialog({
                 ? "It got stronger. You will face it again sooner."
                 : quipOf(moodOf(fact.state, fact.health))
           }
-          fx={step === "correct" ? "squish" : step === "incorrect" ? "lunge" : "popin"}
+          fx={step === "correct" ? (crit ? "collapse" : "recoil") : step === "incorrect" ? "lunge" : "popin"}
         />
       </div>
 

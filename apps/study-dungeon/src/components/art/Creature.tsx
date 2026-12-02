@@ -37,6 +37,44 @@ function Eyes({ mood, x1, x2, y, r }: { mood: Mood; x1: number; x2: number; y: n
       </>
     )
   }
+  if (mood === "hit") {
+    // Squeezed shut: ">" on the left eye, "<" on the right.
+    return (
+      <>
+        {[
+          [x1, 1],
+          [x2, -1],
+        ].map(([x, dir]) => (
+          <path
+            key={x}
+            d={`M${x! - dir! * r * 0.8} ${y - r * 0.7}L${x! + dir! * r * 0.8} ${y}L${x! - dir! * r * 0.8} ${y + r * 0.7}`}
+            fill="none"
+            stroke={INK}
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </>
+    )
+  }
+  if (mood === "defeated") {
+    // X eyes.
+    const k = r * 0.7
+    return (
+      <>
+        {[x1, x2].map((x) => (
+          <path
+            key={x}
+            d={`M${x - k} ${y - k}L${x + k} ${y + k}M${x + k} ${y - k}L${x - k} ${y + k}`}
+            stroke={INK}
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+        ))}
+      </>
+    )
+  }
   const feral = mood === "feral"
   const pupil = feral ? r * 0.38 : r * 0.55
   const off = feral ? 0 : 1.6
@@ -76,6 +114,27 @@ function Mouth({ mood, x, y }: { mood: Mood; x: number; y: number }) {
       </>
     )
   }
+  if (mood === "hit") {
+    // A wobbly, winded mouth.
+    return (
+      <path
+        d={`M${x - 10} ${y + 3}q2.5-4 5 0 2.5 4 5 0 2.5-4 5 0 2.5 4 5 0`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    )
+  }
+  if (mood === "defeated") {
+    // A flat line with the tongue hanging out.
+    return (
+      <>
+        <path d={`M${x + 1} ${y + 1}q0 9 4 9 4 0 4-9z`} fill="#ff8aa0" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={`M${x - 9} ${y + 1}H${x + 9}`} stroke={INK} strokeWidth="2.8" strokeLinecap="round" />
+      </>
+    )
+  }
   if (mood === "sleep") {
     return <path d={`M${x - 6} ${y}Q${x} ${y + 5} ${x + 6} ${y}`} fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
   }
@@ -89,7 +148,7 @@ function Mouth({ mood, x, y }: { mood: Mood; x: number; y: number }) {
 
 function body(kind: CreatureKind, mood: Mood, color: string): ReactNode {
   const calm = mood === "sleep" || mood === "happy"
-  const fill = { fill: color, fillOpacity: calm ? 0.34 : 0.28, stroke: color, strokeWidth: 3, strokeLinejoin: "round" as const }
+  const fill = { fill: color, fillOpacity: mood === "defeated" ? 0.16 : calm ? 0.34 : 0.28, stroke: color, strokeWidth: 3, strokeLinejoin: "round" as const }
 
   switch (kind) {
     case "slime":
@@ -134,7 +193,15 @@ function body(kind: CreatureKind, mood: Mood, color: string): ReactNode {
       return (
         <>
           <path d="M12 66V36a28 28 0 0 1 56 0v30q-5 8-9 0-4 8-9 0-5 8-10 0-5 8-9 0-4 8-9 0-6 8-10 0z" {...fill} />
-          {calm ? (
+          {mood === "hit" ? (
+            // The one big eye squeezed shut in a zigzag.
+            <path d="M24 38l8-5 8 9 8-9 8 5" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          ) : mood === "defeated" ? (
+            <>
+              <circle cx="40" cy="38" r="15" fill={WHITE} stroke={INK} strokeWidth="2" />
+              <path d="M32 30l16 16M48 30L32 46" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+            </>
+          ) : calm ? (
             <path d={lid} fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
           ) : (
             <>
@@ -160,6 +227,15 @@ export interface CreatureProps {
   className?: string
 }
 
+/**
+ * The pose for the two fight moods, as an SVG transform: hit tilts back,
+ * defeated is squashed down onto the floor. The other moods stand straight.
+ */
+const POSE: Partial<Record<Mood, string>> = {
+  hit: "rotate(-9 40 66)",
+  defeated: "translate(0 16) scale(1 0.78)",
+}
+
 /** One creature. The mood class on the inner group drives its idle motion (animations.css). */
 export function Creature({ kind, mood, className }: CreatureProps) {
   const color = CREATURES[kind].color
@@ -175,7 +251,10 @@ export function Creature({ kind, mood, className }: CreatureProps) {
       <g className={`sd-mood-${mood}`}>
         {mood === "worried" && <path d="M68 22q4 7 0 10-4-3 0-10z" fill="#7fd6ff" />}
         {mood === "happy" && <circle cx="40" cy="40" r="38" fill={color} opacity=".12" />}
-        {body(kind, mood, color)}
+        {mood === "hit" && <path d="M8 14l5 5M4 26h7M18 6l2 7" stroke="#ffd36b" strokeWidth="2.5" strokeLinecap="round" />}
+        <g transform={POSE[mood]} opacity={mood === "defeated" ? 0.7 : undefined}>
+          {body(kind, mood, color)}
+        </g>
       </g>
     </svg>
   )

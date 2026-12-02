@@ -12,7 +12,6 @@
 import type { AutopsyReport } from "@decay-engine/engine"
 import {
   DAY_MS,
-  FIRST_HALF_LIFE_DAYS,
   type Fact,
   type FactPayload,
   type ReviewEvent,
@@ -138,7 +137,7 @@ export function generateCauseSentences(
  */
 export function halfLifeChain(report: AutopsyReport<ReviewEvent>, payload: FactPayload): number[] | null {
   if (report.timesResurrected > 0) return null
-  const chain = [FIRST_HALF_LIFE_DAYS[payload.knowledge]]
+  const chain = [activePolicy().init(payload, 0).halfLifeDays]
   for (const tend of report.tends) {
     chain.push(nextHalfLife(chain[chain.length - 1]!, tend.event))
   }

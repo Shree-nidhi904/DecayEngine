@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1000" height="300" fill="#ffffff"/>
+<text x="500.0" y="28.0" font-size="18" text-anchor="middle" fill="#1f2430" font-weight="bold">Three ways to hold data back for testing</text>
+<rect x="25" y="50" width="300" height="220" rx="12" fill="#d1495b" fill-opacity="0.08" stroke="#d1495b" stroke-width="2"/>
+<text x="41.0" y="80.0" font-size="16" text-anchor="start" fill="#d1495b" font-weight="bold">By history group</text>
+<text x="41.0" y="104.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Each review history goes to one side at random.</text>
+<text x="41.0" y="124.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Problem: a history and its own</text>
+<text x="41.0" y="144.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">one-step-shorter version can land</text>
+<text x="41.0" y="164.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">on different sides (76% of tests did).</text>
+<text x="41.0" y="184.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Scores look better than they are.</text>
+<rect x="41" y="226" width="156" height="26" rx="13" fill="#d1495b"/>
+<text x="51.0" y="244.0" font-size="12" text-anchor="start" fill="#ffffff" font-weight="bold">Used first; leaky</text>
+<rect x="350" y="50" width="300" height="220" rx="12" fill="#edae49" fill-opacity="0.08" stroke="#edae49" stroke-width="2"/>
+<text x="366.0" y="80.0" font-size="16" text-anchor="start" fill="#edae49" font-weight="bold">By history family</text>
+<text x="366.0" y="104.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Histories that share their first review</text>
+<text x="366.0" y="124.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">stay together, so no prefix crosses.</text>
+<text x="366.0" y="144.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Problem: only a few families exist,</text>
+<text x="366.0" y="164.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">so just 6 were held out: too few</text>
+<text x="366.0" y="184.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">for reliable error bars.</text>
+<rect x="366" y="226" width="188" height="26" rx="13" fill="#edae49"/>
+<text x="376.0" y="244.0" font-size="12" text-anchor="start" fill="#ffffff" font-weight="bold">Leak-free, but coarse</text>
+<rect x="675" y="50" width="300" height="220" rx="12" fill="#3b8f5a" fill-opacity="0.08" stroke="#3b8f5a" stroke-width="2"/>
+<text x="691.0" y="80.0" font-size="16" text-anchor="start" fill="#3b8f5a" font-weight="bold">By learner</text>
+<text x="691.0" y="104.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Built from the raw 11 GB log: every review</text>
+<text x="691.0" y="124.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">of a learner is on one side.</text>
+<text x="691.0" y="144.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">662,812 learners to fit,</text>
+<text x="691.0" y="164.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">165,020 learners to test.</text>
+<text x="691.0" y="184.0" font-size="12" text-anchor="start" fill="#1f2430" font-weight="normal">Word difficulty from fitting side only.</text>
+<rect x="691" y="226" width="132" height="26" rx="13" fill="#3b8f5a"/>
+<text x="701.0" y="244.0" font-size="12" text-anchor="start" fill="#ffffff" font-weight="bold">Primary result</text>
+</svg>

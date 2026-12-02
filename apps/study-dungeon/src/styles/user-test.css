@@ -1,0 +1,49 @@
+/* The user-test badge (components/UserTestTimer.tsx), shown only with
+   ?firstlook=1. Small and out of the way in the bottom-left corner, so it
+   does not draw the tester's eye before they act. */
+
+.sd-usertest {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 4px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-stone);
+  color: var(--color-bone-dim);
+  font: 12px/1.4 var(--font-mono);
+  opacity: 0.85;
+}
+
+.sd-usertest[data-passed="true"] {
+  border-color: var(--color-ecto);
+}
+
+.sd-usertest[data-passed="false"] {
+  border-color: var(--color-blood);
+}
+
+.sd-usertest-time {
+  color: var(--color-bone);
+  font-weight: 600;
+}
+
+.sd-usertest-control {
+  flex-basis: 100%;
+}
+
+.sd-usertest-again {
+  padding: 0 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-stone-hi);
+  color: var(--color-bone);
+  font: inherit;
+  cursor: pointer;
+}

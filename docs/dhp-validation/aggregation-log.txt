@@ -1,0 +1,5 @@
+pass 1 done: 16,094 words with a difficulty from training users
+pass 2 done: 216,310,318 reviews kept, 10,053,153 left out (no training difficulty, or i > 24)
+users: 662,812 training, 165,020 held out
+train_users.tsv: 59,807 points, 153,421,735 reviews
+test_users.tsv: 19,684 points, 36,255,555 reviews

@@ -7,14 +7,14 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { Creature } from "./Creature"
 import { HealthBar } from "./Health"
 import { Candle } from "./Scenery"
-import { CREATURE_KINDS } from "../../creatures"
+import { CREATURE_KINDS, MOODS } from "../../creatures"
 
 afterEach(cleanup)
 
 describe("Creature", () => {
   it("draws every kind in every mood, hidden from screen readers", () => {
     for (const kind of CREATURE_KINDS) {
-      for (const mood of ["sleep", "worried", "feral", "happy"] as const) {
+      for (const mood of MOODS) {
         const { container, unmount } = render(<Creature kind={kind} mood={mood} />)
         const svg = container.querySelector("svg")!
         expect(svg.getAttribute("aria-hidden")).toBe("true")
@@ -36,6 +36,35 @@ describe("Creature", () => {
     cleanup()
     const feral = render(<Creature kind="slime" mood="feral" />).container
     expect(feral.querySelectorAll('circle[fill="#f4efe0"]')).toHaveLength(2)
+  })
+
+  it("hit squeezes the eyes shut and tilts back; defeated has X eyes, a tongue, and is squashed and faded", () => {
+    for (const kind of CREATURE_KINDS) {
+      const hit = render(<Creature kind={kind} mood="hit" />).container
+      const hitPose = hit.querySelector("g.sd-mood-hit > g[transform]")!
+      expect(hitPose.getAttribute("transform")).toMatch(/^rotate\(/)
+      // No open eye whites: the eyes are squeezed into strokes.
+      expect(hit.querySelectorAll('circle[fill="#f4efe0"]')).toHaveLength(0)
+      cleanup()
+
+      const defeated = render(<Creature kind={kind} mood="defeated" />).container
+      const pose = defeated.querySelector("g.sd-mood-defeated > g[transform]")!
+      expect(pose.getAttribute("transform")).toContain("scale(1 0.78)")
+      expect(pose.getAttribute("opacity")).toBe("0.7")
+      expect(defeated.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true")
+      cleanup()
+    }
+    // The tongue sits under the mouth line on every kind with a mouth.
+    const slime = render(<Creature kind="slime" mood="defeated" />).container
+    expect(slime.querySelector('path[fill="#ff8aa0"]')).not.toBeNull()
+  })
+
+  it("the other moods stand straight", () => {
+    for (const mood of ["sleep", "worried", "feral", "happy"] as const) {
+      const { container, unmount } = render(<Creature kind="bat" mood={mood} />)
+      expect(container.querySelector(`g.sd-mood-${mood} > g`)!.hasAttribute("transform")).toBe(false)
+      unmount()
+    }
   })
 })
 

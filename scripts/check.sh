@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs every check the project has, in order, and prints a short summary:
-# install, the engine-unchanged check, typecheck (shell, app, Ghosted),
+# install, the engine-unchanged check, the scope check (no 3D/WebGL, no
+# audio files or long splashes, at most four monster types), typecheck (shell, app, Ghosted),
 # tests (engine, shell, app, Ghosted), the app and Ghosted builds, typecheck, tests and
 # build of Policy Lab and of the Life Triage app, typecheck and tests of
 # @decay-engine/life-triage, typecheck and tests of @decay-engine/insight, and the
@@ -49,6 +50,7 @@ step() {
 echo "Node $(node --version), pnpm $(pnpm --version)"
 step "install"            pnpm install
 step "engine unchanged"   bash scripts/check-engine-unchanged.sh
+step "scope"              node scripts/check-scope.mjs
 step "typecheck shell"    pnpm --filter @decay-engine/shell typecheck
 step "typecheck app"      pnpm --filter @decay-engine/study-dungeon typecheck
 step "test engine"        pnpm --filter @decay-engine/engine test
