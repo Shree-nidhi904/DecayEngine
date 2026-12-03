@@ -9,7 +9,7 @@
 
 **Start here: [decay-engine.pages.dev](https://decay-engine.pages.dev)**, one page with the pitch and every live app.
 
-**[▶ Watch the demo video](https://youtu.be/8uaPKJrp9j8)** · **[Read the blog post](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)** · **[Post on X](https://x.com/lunatic_kido/status/2126978505363857573)**
+**[▶ Watch the demo video](https://youtu.be/lvaNXOyuVzU)** · **[Read the blog post](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)** · **[Post on X](https://x.com/lunatic_kido/status/2126978505363857573)**
 
 **The two flagship apps** (start here):
 
@@ -41,8 +41,9 @@ Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost
 1. **Ghosted.** Open [the live app](https://decay-engine-ghosted.pages.dev), choose **Load sample street**, and drag the moon clock forward. Windows flicker, then go dark. Nothing is saved while you look ahead.
 2. **Study Dungeon.** Open [the live app](https://decay-engine-study-dungeon.pages.dev), choose **Load sample data**, and set the Triage budget to 20 minutes. It tells you exactly which facts to save.
 3. **Policy Lab.** Open [the lab](https://decay-engine-lab.pages.dev), edit a decay policy, and watch the real engine run it. This is the "one policy and a skin makes a new app" claim, in your hands.
-4. **The proof.** Run `bash scripts/check.sh`. Its second line, `engine unchanged`, shows that Ghosted needed no change to the engine.
-5. **The Kiro evidence.** [`.kiro/`](.kiro) (specs, steering, hooks, a custom agent), then [docs/KIRO_LOG.md](docs/KIRO_LOG.md) and [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md).
+4. **The research.** Study Dungeon's memory rules were tested against real review data, and lost. Read [docs/MEMORY_RESEARCH.md](docs/MEMORY_RESEARCH.md) (a one-paragraph summary is at the top).
+5. **The proof.** Run `bash scripts/check.sh`. Its second line, `engine unchanged`, shows that Ghosted needed no change to the engine.
+6. **The Kiro evidence.** [`.kiro/`](.kiro) (specs, steering, hooks, a custom agent), then [docs/KIRO_LOG.md](docs/KIRO_LOG.md) and [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md).
 
 Everything runs in your browser. By default there are no accounts, no server and no network calls.
 
@@ -312,6 +313,8 @@ The suites are not just example assertions:
 
 Details: [docs/TESTING.md](docs/TESTING.md).
 
+**Research.** Study Dungeon's hand-picked memory rules were checked against real data: Duolingo's could not separate good rules from bad, so MaiMemo's research dataset was used, with a fair test on 165,020 learners never used to fit anything. Both original rules did worse than guessing the average; FSRS-6 won. The audit of the first attempt and the DHP validation are in [docs/MEMORY_RESEARCH.md](docs/MEMORY_RESEARCH.md) and [docs/DHP_VALIDATION.md](docs/DHP_VALIDATION.md), and the scripts to reproduce them are in `scripts/`.
+
 | Package | Tests |
 |---|---|
 | Engine | 701 |
@@ -324,7 +327,7 @@ Details: [docs/TESTING.md](docs/TESTING.md).
 | Persist, PWA, Cloud | 149 |
 | **Total** | **3,244** |
 
-Counts are from a full, passing run of `bash scripts/check.sh` on Dec 2.
+Counts are from a full run of `bash scripts/check.sh` on Dec 3; every test suite passed.
 
 `bash scripts/check.sh` runs all of it: install, the engine-unchanged check, every typecheck, every test suite, every production build, a check on the default bundles, and the landing page. The same script runs in [CI](.github/workflows/check.yml) on every push.
 
@@ -333,15 +336,17 @@ Counts are from a full, passing run of `bash scripts/check.sh` on Dec 2.
 - [x] Engine spec: requirements, design, tasks
 - [x] Steering, hooks and the `policy-reviewer` agent
 - [x] Engine and its tests
-- [x] Study Dungeon, with a second memory model and CSV / Anki import
+- [x] Study Dungeon, with an optional FSRS-6 memory model and CSV / Anki import
 - [x] Ghosted, with the engine unchanged
 - [x] The haunt pass in both apps
 - [x] `@decay-engine/insight`: replay and what-if
 - [x] Policy Lab and Life Triage
+- [x] Memory research: held-out test on 165,020 learners and a DHP validation ([MEMORY_RESEARCH.md](docs/MEMORY_RESEARCH.md), [DHP_VALIDATION.md](docs/DHP_VALIDATION.md))
+- [x] Accessibility audit: [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)
 - [x] Optional cloud sync, notifications and PWA
 - [x] Deployed sites
 - [x] Kiro write-up: [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md)
-- [x] Demo video: [youtu.be/8uaPKJrp9j8](https://youtu.be/8uaPKJrp9j8)
+- [x] Demo video: [youtu.be/lvaNXOyuVzU](https://youtu.be/lvaNXOyuVzU)
 - [x] Blog post: [on dev.to](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)
 - [x] Social post: [on X](https://x.com/lunatic_kido/status/2126978505363857573)
 
