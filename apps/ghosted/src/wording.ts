@@ -498,6 +498,7 @@ export const liveText = {
   },
   /** The message's only control. */
   dismiss: "Dismiss",
+  noticeLabel: "Notice",
   /** The tab title while the tab was hidden: "(2) Ghosted", "(9+) Ghosted" (Req 38.6). */
   title: (count: number, base: string) => (count <= 0 ? base : `(${count > 9 ? "9+" : count}) ${base}`),
 } as const

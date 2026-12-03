@@ -309,7 +309,6 @@ The suites are not just example assertions:
 - **Outcome tests** check exact results, for example: "a Ghosted contact with a 30-day rhythm goes dark just after day 81 if you never get in touch".
 - **Source checks** read the code itself: the engine imports no app and reads no clock, and the apps make no network call by default.
 - **Build checks** run every production build and the default bundles.
-- **Accessibility:** Lighthouse accessibility is 100 on all five sites, mobile and desktop, and an axe audit of 13 states (dialogs open included) at two widths found one reviewed exception. Details: [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
 Details: [docs/TESTING.md](docs/TESTING.md).
 
@@ -342,7 +341,6 @@ Counts are from a full run of `bash scripts/check.sh` on Dec 3; every test suite
 - [x] `@decay-engine/insight`: replay and what-if
 - [x] Policy Lab and Life Triage
 - [x] Memory research: held-out test on 165,020 learners and a DHP validation ([MEMORY_RESEARCH.md](docs/MEMORY_RESEARCH.md), [DHP_VALIDATION.md](docs/DHP_VALIDATION.md))
-- [x] Accessibility audit: [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)
 - [x] Optional cloud sync, notifications and PWA
 - [x] Deployed sites
 - [x] Kiro write-up: [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md)
