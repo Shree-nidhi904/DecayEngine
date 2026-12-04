@@ -1,5 +1,7 @@
 # How I used Kiro to build Decay Engine
 
+**Kiro at a glance: 96 sessions · 3,192 of 4,000 credits · 3 full specs · Kiro IDE and CLI, with hooks, steering, a custom agent and two MCP servers.**  Kiro wrote the engine (types, `settle`, bisection, serialization, storage adapters, `checkPolicy`, forecast), the whole shared shell, both apps and most of the tests. The last section lists the files by author.
+
 Decay Engine is one engine for things that fade, with two apps on top: Study Dungeon (facts you are forgetting) and Ghosted (friendships going quiet). The engine has a small policy contract, and each app supplies its own decay rules and its own look. Ghosted is the reuse proof. Everything below comes from `docs/KIRO_LOG.md`, a session-by-session record I kept while building. I also used Claude Code (Anthropic's coding agent) outside Kiro for part of the work. This write-up says exactly which parts in the last section, and the log and `.kiro/steering/authorship.md` list the files.
 
 ## Kiro built most of this project
