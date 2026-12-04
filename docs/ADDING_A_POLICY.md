@@ -74,4 +74,4 @@ Then prove you did not touch the engine:
 bash scripts/check-engine-unchanged.sh
 ```
 
-It compares `packages/engine` with the `engine-complete` tag (the commit before either app existed). Only whole-line comments may differ; any other change exits 1. `scripts/check.sh` runs it with everything else.
+It compares `packages/engine` with commit c67c553 (the commit before either app existed). Only whole-line comments may differ; any other change exits 1. `scripts/check.sh` runs it with everything else.

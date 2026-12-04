@@ -7,6 +7,8 @@
 > Facts you studied. Friends you meant to call. They all decay the same way: quietly, until it is too late.
 > **Decay Engine is the one piece of logic that models that, written once.** Give it a policy (two thresholds and five small functions) and a skin, and you have a new app.
 
+**The core is small:** the engine is about 2,300 lines of TypeScript (`packages/engine/src`, tests excluded). A new app is one policy plus one skin; the engine is never edited.
+
 **Start here: [decay-engine.pages.dev](https://decay-engine.pages.dev)**, one page with the pitch and every live app.
 
 **[▶ Watch the demo video](https://youtu.be/lvaNXOyuVzU)** · **[Read the blog post](https://dev.to/shreenidhi904/i-built-one-engine-for-everything-that-fades-then-proved-it-by-never-touching-it-again-23lg)** · **[Post on X](https://x.com/lunatic_kido/status/2126978505363857573)**
@@ -25,7 +27,7 @@
 | **Policy Lab** | [open](https://decay-engine-lab.pages.dev) | For developers: write your own decay rules and watch the real engine run them. |
 | **Life Triage** | [open](https://decay-engine-life-triage.pages.dev) | Across apps: one time budget for your facts and your friends. |
 
-Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/) in the **Skeleton Crew** category: one reusable foundation, proved by two very different apps built on top of it. **Ghosted needed zero changes to the engine**, and a script in CI fails if that ever stops being true.
+Built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/) in the **Skeleton Crew** category: one reusable foundation, proved by two very different apps built on top of it. **Ghosted needed zero changes to the engine**, and a script in CI fails if that ever stops being true. Claude Code also assisted; [KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md) says exactly which parts.
 
 <p>
   <img src="docs/screenshots/ghosted-1280-moon-clock-plus-30-days.png" alt="Ghosted with the moon clock moved 30 days ahead: windows flickering and going dark" width="49%">
@@ -229,7 +231,7 @@ The two apps decay in different ways, and the same engine runs both:
 | Coming back | A test of you | A reply from them |
 | Look | A dungeon lit by candles | A street of windows at night |
 
-Ghosted was the test of the claim. It needed a new policy and a new skin, and nothing else. `scripts/check.sh` runs `scripts/check-engine-unchanged.sh`, which compares `packages/engine` (and the shell's allowed files) with the commit before the Ghosted work, and **fails on any other change**. The baseline is the `engine-complete` tag; both apps came after it. Only whole-line comments are ignored. The shell is held to a looser, listed allow-list: the Ghosted spec's three optional additions, plus two later additive files (the guided tour and the share snapshot), named in the script with a comment saying no spec requirement covers them.
+Ghosted was the test of the claim. It needed a new policy and a new skin, and nothing else. `scripts/check.sh` runs `scripts/check-engine-unchanged.sh`, which compares `packages/engine` (and the shell's allowed files) with the commit before the Ghosted work, and **fails on any other change**. The baseline is commit c67c553; both apps came after it. Only whole-line comments are ignored. The shell is held to a looser, listed allow-list: the Ghosted spec's three optional additions, plus two later additive files (the guided tour and the share snapshot), named in the script with a comment saying no spec requirement covers them.
 
 To add your own app, see [docs/ADDING_A_POLICY.md](docs/ADDING_A_POLICY.md). A third app, such as food and subscription expiry, would be the same job again: one policy and one skin.
 

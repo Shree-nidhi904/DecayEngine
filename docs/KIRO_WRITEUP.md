@@ -50,7 +50,7 @@ I built three specs the same way: requirements, design, tasks, with a review sto
 
 While building P4, Kiro found a case the design had left open: a person at exactly health 60 is due "now", gets no marker, and is still fading a week later. It wrote a narrow carve-out in Property 14 with a unit test pinning the case, and flagged it instead of hiding it.
 
-**The engine never changed.** In Session 42 Kiro rewrote `scripts/check-engine-unchanged.sh` against a tag, `engine-complete`, set before either app was built. A file passes only if every changed line is a whole-line comment. Kiro checked the script in a throwaway worktree: a changed constant, a trailing comment after code and a new untracked file each fail, and HEAD passes.
+**The engine never changed.** In Session 42 Kiro rewrote `scripts/check-engine-unchanged.sh` against commit c67c553, made before either app was built. A file passes only if every changed line is a whole-line comment. Kiro checked the script in a throwaway worktree: a changed constant, a trailing comment after code and a new untracked file each fail, and HEAD passes.
 
 **What I learned about cost.** The requirements step was usually close, and small targeted corrections cost about 2 credits each. Design and tasks cost about seven times more and held the worst bugs. Large rewrites through Kiro were expensive (11 credits to rewrite one test section), so I asked for targeted edits instead.
 

@@ -3,9 +3,8 @@
 #
 # 1. engine: packages/engine has no code change since the engine was completed,
 #    so neither app (Study Dungeon, Ghosted) needed an engine change. The
-#    baseline is the tag engine-complete (commit c67c553, "Completed Engine
-#    Spec Tasks"); both apps were built after it. Without the tag, the SHA is
-#    used.
+#    baseline is commit c67c553 ("Completed Engine Spec Tasks"); both apps
+#    were built after it.
 #    - src/ and tests/: a change is allowed only if every changed line is a
 #      whole-line comment (it starts, after whitespace, with //, /* , * or */).
 #      A trailing comment after code is not ignored, and a hunk that mixes a
@@ -40,15 +39,8 @@ fi
 
 # ---------------------------------------------------------------- engine
 engine_sha="c67c55362b4aa1bdb4c57603426421e6daec165c"
-if tagged="$(git rev-parse --verify --quiet "refs/tags/engine-complete^{commit}")"; then
-  if [ "$tagged" != "$engine_sha" ]; then
-    echo "check-engine-unchanged: tag engine-complete points at ${tagged:0:12}, not ${engine_sha:0:12}." >&2
-    exit 2
-  fi
-  ebase="$tagged"
-  elabel="engine-complete (${engine_sha:0:7})"
-elif ebase="$(git rev-parse --verify --quiet "${engine_sha}^{commit}")"; then
-  elabel="${engine_sha:0:7} (tag engine-complete not found)"
+if ebase="$(git rev-parse --verify --quiet "${engine_sha}^{commit}")"; then
+  elabel="${engine_sha:0:7}"
 else
   echo "check-engine-unchanged: the engine baseline ${engine_sha:0:12} is not in this repository." >&2
   exit 2

@@ -192,7 +192,7 @@ None of the four changes the engine. None has a backend.
 1. `docs/ADDING_A_POLICY.md` SHALL describe the six members of the contract as they are in `packages/engine/src/types.ts`, and say that all of them are pure and synchronous.
 2. THE milk example SHALL be valid TypeScript against the public API and SHALL pass `checkPolicy`.
 3. THE "Connect it" example SHALL work when copied: its `addItem` call SHALL use an integer importance from 1 to 3 and a cost from 1 to 600 minutes, as `validateImportance` and `validateCostMinutes` in `packages/engine/src/engine.ts` require. **(not met today: it uses `importance: 5`, so `addItem` throws `INVALID_IMPORTANCE`)**
-4. THE guide SHALL say how to run `checkPolicy` and the engine check, and what the engine check compares against (the `engine-complete` tag).
+4. THE guide SHALL say how to run `checkPolicy` and the engine check, and what the engine check compares against (commit c67c553).
 5. THE guide SHALL link to Policy Lab (https://decay-engine-lab.netlify.app) as a place to try the example. **(not met today)**
 6. THE guide SHALL describe `checkPolicy` as Requirement 5.12 does, not as running "the contract's rules". **(not met today: it says "runs the contract's rules against your policy")**
 

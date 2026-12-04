@@ -35,4 +35,4 @@ Each generator has a coverage test, so a property cannot pass only because it ne
 
 ## The engine-unchanged check
 
-`scripts/check-engine-unchanged.sh` compares `packages/engine` with the `engine-complete` tag. Changes to `src/` and `tests/` are allowed only if every changed line is a whole-line comment. Every other file must be byte-for-byte the same, and any untracked file under the engine fails. The shell is checked against an allow-list from the Ghosted spec.
+`scripts/check-engine-unchanged.sh` compares `packages/engine` with commit c67c553. Changes to `src/` and `tests/` are allowed only if every changed line is a whole-line comment. Every other file must be byte-for-byte the same, and any untracked file under the engine fails. The shell is checked against an allow-list from the Ghosted spec.

@@ -41,7 +41,7 @@ Kiro is the main tool of this project. By the latest usage panel reading it used
 ### Engine (`packages/engine`)
 
 - Types, errors, state derivation, `settle`, bisection, serialization, the storage adapters (`InMemoryAdapter`, `LocalStorageAdapter`), `checkPolicy`, forecast, and the fake test policy, with their unit tests.
-- The engine-unchanged check, `scripts/check-engine-unchanged.sh`, rewritten against the `engine-complete` tag and tested on planted violations (Session 42).
+- The engine-unchanged check, `scripts/check-engine-unchanged.sh`, rewritten against commit c67c553 and tested on planted violations (Session 42).
 
 ### The shared shell (`packages/shell`)
 

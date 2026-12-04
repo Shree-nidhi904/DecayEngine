@@ -2,7 +2,7 @@
 
 **The question:** can someone who has never seen Study Dungeon find the first thing to do in **under 5 seconds**?
 
-You need one person who has not seen the app, a laptop, and this page. Write the results in [results.md](results.md).
+You need one person who has not seen the app, a laptop, and this page. Note the results wherever suits you.
 
 ## Before they sit down (2 minutes)
 
